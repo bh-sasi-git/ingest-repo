@@ -1,0 +1,166 @@
+{
+  "created_at": "2026-12-10T14:05:50.713460Z",
+  "updated_at": "2026-12-10T14:07:29.895372Z",
+  "created_by": "sasikumar@bighammer.ai",
+  "updated_by": "sasikumar@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 16,
+  "pipeline_name": "silver_raw_input_to_output_load_261210_c087",
+  "pipeline_key": "silver_raw_input_to_output_load_261210_c087",
+  "bh_project_id": 3,
+  "notes": "",
+  "tags": {
+    "data_domain_id": 2,
+    "data_domain_name": "sales",
+    "source_count": 1,
+    "target_count": 1
+  },
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "NEW_PROJECT",
+  "bh_github_username": "bh-sasi-git",
+  "pipeline_json": {
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "name": "silver_raw_input_to_output_load_261210_c087",
+    "description": "Requirement Pipeline",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "mode": "ENGINE",
+    "parameters": [],
+    "connections": {
+      "gluecatalog": {
+        "connection_config_id": 3,
+        "name": "gluecatalog",
+        "connection_config_name": "gluecatalog",
+        "connection_type": "AWS Glue Catalog",
+        "secret_name": "bh-awsglue-gluecatalog"
+      }
+    },
+    "sources": {
+      "input": {}
+    },
+    "targets": {
+      "output": {}
+    },
+    "transformations": [
+      {
+        "name": "input",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/input"
+        },
+        "rename_columns": {
+          "id": "id_src_1",
+          "name": "name_src_1",
+          "age": "age_src_1",
+          "address": "address_src_1",
+          "dob": "dob_src_1"
+        }
+      },
+      {
+        "name": "output",
+        "transformation": "Writer",
+        "dependent_on": [
+          "output_final"
+        ],
+        "target": {
+          "$ref": "#/targets/output"
+        },
+        "write_options": {}
+      },
+      {
+        "name": "output_final",
+        "transformation": "Expression",
+        "dependent_on": [
+          "OutputExpression"
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "address",
+          "age",
+          "dob",
+          "id",
+          "name"
+        ]
+      },
+      {
+        "name": "OutputExpression",
+        "transformation": "Expression",
+        "dependent_on": [
+          "input"
+        ],
+        "derived_fields": [
+          {
+            "name": "id",
+            "expression": "CAST(id_src_1 AS Integer)"
+          },
+          {
+            "name": "name",
+            "expression": "name_src_1"
+          },
+          {
+            "name": "age",
+            "expression": "CAST(age_src_1 AS Integer)"
+          },
+          {
+            "name": "address",
+            "expression": "address_src_1"
+          },
+          {
+            "name": "dob",
+            "expression": "dob_src_1"
+          }
+        ],
+        "select_columns": [
+          "id",
+          "name",
+          "age",
+          "address",
+          "dob"
+        ]
+      }
+    ],
+    "batch_control": {
+      "enabled": true,
+      "feed_name": "sasi_0081",
+      "business_date": "2026-12-10",
+      "stages": [
+        "silver_raw"
+      ],
+      "stage_to_transformations": {
+        "silver_raw": [
+          "input",
+          "OutputExpression",
+          "output_final",
+          "output"
+        ]
+      },
+      "require_input_acceptance": true,
+      "auto_accept_input_on_batch_init": true,
+      "seed_stage_rows": true,
+      "delivery_id": "sasi_0081_2026-12-10",
+      "storage": {
+        "namespace": {
+          "catalog": "main",
+          "schema": "control"
+        },
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        }
+      }
+    }
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "requirement",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_parameters": []
+}
