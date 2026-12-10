@@ -369,80 +369,80 @@
               ],
               "parameters": [
                 {
-                  "key": "airflow_connection_id",
-                  "value": "aws_default"
+                  "key": "files",
+                  "value": "[{\"key\": \"file_ingestion/input.csv\", \"base_name\": \"input.csv\", \"source_name\": \"input\", \"relative_key\": \"input.csv\", \"size_bytes\": 403}]"
                 },
                 {
                   "key": "allow_empty",
                   "value": true
                 },
                 {
-                  "key": "archive_prefix",
-                  "value": "Archive/file_ingestion"
-                },
-                {
-                  "key": "bucket_name",
-                  "value": "bh-k3s-poc-staging-378084046352"
+                  "key": "pipelines",
+                  "value": "[{\"id\": 13, \"name\": \"input_12\", \"pipeline_name\": \"input_12\"}, {\"id\": 14, \"name\": \"silver_raw_input_to_output_load_261210_e3da\", \"pipeline_name\": \"silver_raw_input_to_output_load_261210_e3da\"}]"
                 },
                 {
                   "key": "cloud_type",
                   "value": "aws"
                 },
                 {
-                  "key": "compute_config_id",
-                  "value": 1
-                },
-                {
-                  "key": "compute_type",
-                  "value": "EMR"
-                },
-                {
-                  "key": "delete_source",
-                  "value": true
-                },
-                {
-                  "key": "execute_in_parallel",
-                  "value": false
-                },
-                {
-                  "key": "fail_on_invalid",
-                  "value": true
-                },
-                {
-                  "key": "feed_name",
-                  "value": "sasi_00799"
-                },
-                {
-                  "key": "files",
-                  "value": "[{\"key\": \"file_ingestion/input.csv\", \"base_name\": \"input.csv\", \"source_name\": \"input\", \"relative_key\": \"input.csv\", \"size_bytes\": 403}]"
-                },
-                {
-                  "key": "parallelization_factor",
-                  "value": 1
-                },
-                {
-                  "key": "pipelines",
-                  "value": "[{\"id\": 13, \"name\": \"input_12\", \"pipeline_name\": \"input_12\"}, {\"id\": 14, \"name\": \"silver_raw_input_to_output_load_261210_e3da\", \"pipeline_name\": \"silver_raw_input_to_output_load_261210_e3da\"}]"
-                },
-                {
-                  "key": "runtime_params_base_path",
-                  "value": "/Workspace/Shared/runtime_params"
-                },
-                {
-                  "key": "secret_name",
-                  "value": "bh-s3-awss3"
+                  "key": "bucket_name",
+                  "value": "bh-k3s-poc-staging-378084046352"
                 },
                 {
                   "key": "source_prefix",
                   "value": "file_ingestion"
                 },
                 {
+                  "key": "archive_prefix",
+                  "value": "Archive/file_ingestion"
+                },
+                {
+                  "key": "airflow_connection_id",
+                  "value": "aws_default"
+                },
+                {
+                  "key": "secret_name",
+                  "value": "bh-s3-awss3"
+                },
+                {
+                  "key": "feed_name",
+                  "value": "sasi_00799"
+                },
+                {
+                  "key": "compute_config_id",
+                  "value": 1
+                },
+                {
+                  "key": "execute_in_parallel",
+                  "value": false
+                },
+                {
+                  "key": "parallelization_factor",
+                  "value": 1
+                },
+                {
                   "key": "sources",
                   "value": "[{\"source_name\": \"input\", \"prefix\": \"file_ingestion\", \"filename_regex\": \"^input[.]csv$\", \"ignore_subfolders\": true, \"is_required\": true, \"min_bytes\": 10, \"min_files\": 1}]"
                 },
                 {
+                  "key": "fail_on_invalid",
+                  "value": true
+                },
+                {
                   "key": "use_valid_files_manifest",
                   "value": false
+                },
+                {
+                  "key": "runtime_params_base_path",
+                  "value": "/Workspace/Shared/runtime_params"
+                },
+                {
+                  "key": "delete_source",
+                  "value": true
+                },
+                {
+                  "key": "compute_type",
+                  "value": "EMR"
                 }
               ],
               "tasks": [
@@ -570,6 +570,7 @@
                 }
               ],
               "bh_environment_id": 1001,
+              "template_parameters": [],
               "ingestion_group_id": 12,
               "bh_project_id": 3,
               "bh_environment_name": "AWS Development",
@@ -595,7 +596,7 @@
           "flow_deployment_id": 6,
           "flow_id": 6,
           "bh_env_id": 1001,
-          "bh_airflow_id": null,
+          "bh_airflow_id": 7,
           "flow_version_id": null,
           "schema_id": null,
           "cron_expression": null,
