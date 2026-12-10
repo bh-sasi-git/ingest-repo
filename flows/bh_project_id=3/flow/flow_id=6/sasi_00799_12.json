@@ -77,152 +77,12 @@
       },
       {
         "model": "FlowParameter",
-        "pk": 100,
+        "pk": 114,
         "data": {
-          "flow_parameter_id": 100,
+          "flow_parameter_id": 114,
           "flow_id": 6,
-          "parameter_name": "use_valid_files_manifest",
-          "parameter_value": false,
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 98,
-        "data": {
-          "flow_parameter_id": 98,
-          "flow_id": 6,
-          "parameter_name": "sources",
-          "parameter_value": "[{\"source_name\": \"input\", \"prefix\": \"file_ingestion\", \"filename_regex\": \"^input[.]csv$\", \"ignore_subfolders\": true, \"is_required\": true, \"min_bytes\": 10, \"min_files\": 1}]",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 108,
-        "data": {
-          "flow_parameter_id": 108,
-          "flow_id": 6,
-          "parameter_name": "source_prefix",
-          "parameter_value": "file_ingestion",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 111,
-        "data": {
-          "flow_parameter_id": 111,
-          "flow_id": 6,
-          "parameter_name": "secret_name",
-          "parameter_value": "bh-s3-awss3",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 101,
-        "data": {
-          "flow_parameter_id": 101,
-          "flow_id": 6,
-          "parameter_name": "runtime_params_base_path",
-          "parameter_value": "/Workspace/Shared/runtime_params",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 105,
-        "data": {
-          "flow_parameter_id": 105,
-          "flow_id": 6,
-          "parameter_name": "pipelines",
-          "parameter_value": "[{\"id\": 13, \"name\": \"input_12\", \"pipeline_name\": \"input_12\"}, {\"id\": 14, \"name\": \"silver_raw_input_to_output_load_261210_e3da\", \"pipeline_name\": \"silver_raw_input_to_output_load_261210_e3da\"}]",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 97,
-        "data": {
-          "flow_parameter_id": 97,
-          "flow_id": 6,
-          "parameter_name": "parallelization_factor",
-          "parameter_value": 1,
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 102,
-        "data": {
-          "flow_parameter_id": 102,
-          "flow_id": 6,
-          "parameter_name": "files",
-          "parameter_value": "[{\"key\": \"file_ingestion/input.csv\", \"base_name\": \"input.csv\", \"source_name\": \"input\", \"relative_key\": \"input.csv\", \"size_bytes\": 403}]",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 112,
-        "data": {
-          "flow_parameter_id": 112,
-          "flow_id": 6,
-          "parameter_name": "feed_name",
-          "parameter_value": "sasi_00799",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 99,
-        "data": {
-          "flow_parameter_id": 99,
-          "flow_id": 6,
-          "parameter_name": "fail_on_invalid",
-          "parameter_value": true,
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 96,
-        "data": {
-          "flow_parameter_id": 96,
-          "flow_id": 6,
-          "parameter_name": "execute_in_parallel",
-          "parameter_value": false,
+          "parameter_name": "compute_type",
+          "parameter_value": "EMR",
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -245,12 +105,82 @@
       },
       {
         "model": "FlowParameter",
-        "pk": 114,
+        "pk": 101,
         "data": {
-          "flow_parameter_id": 114,
+          "flow_parameter_id": 101,
           "flow_id": 6,
-          "parameter_name": "compute_type",
-          "parameter_value": "EMR",
+          "parameter_name": "runtime_params_base_path",
+          "parameter_value": "/Workspace/Shared/runtime_params",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 100,
+        "data": {
+          "flow_parameter_id": 100,
+          "flow_id": 6,
+          "parameter_name": "use_valid_files_manifest",
+          "parameter_value": false,
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 99,
+        "data": {
+          "flow_parameter_id": 99,
+          "flow_id": 6,
+          "parameter_name": "fail_on_invalid",
+          "parameter_value": true,
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 98,
+        "data": {
+          "flow_parameter_id": 98,
+          "flow_id": 6,
+          "parameter_name": "sources",
+          "parameter_value": "[{\"source_name\": \"input\", \"prefix\": \"file_ingestion\", \"filename_regex\": \"^input[.]csv$\", \"ignore_subfolders\": true, \"is_required\": true, \"min_bytes\": 10, \"min_files\": 1}]",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 97,
+        "data": {
+          "flow_parameter_id": 97,
+          "flow_id": 6,
+          "parameter_name": "parallelization_factor",
+          "parameter_value": 1,
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 96,
+        "data": {
+          "flow_parameter_id": 96,
+          "flow_id": 6,
+          "parameter_name": "execute_in_parallel",
+          "parameter_value": false,
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -273,12 +203,12 @@
       },
       {
         "model": "FlowParameter",
-        "pk": 106,
+        "pk": 112,
         "data": {
-          "flow_parameter_id": 106,
+          "flow_parameter_id": 112,
           "flow_id": 6,
-          "parameter_name": "cloud_type",
-          "parameter_value": "aws",
+          "parameter_name": "feed_name",
+          "parameter_value": "sasi_00799",
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -287,12 +217,26 @@
       },
       {
         "model": "FlowParameter",
-        "pk": 107,
+        "pk": 111,
         "data": {
-          "flow_parameter_id": 107,
+          "flow_parameter_id": 111,
           "flow_id": 6,
-          "parameter_name": "bucket_name",
-          "parameter_value": "bh-k3s-poc-staging-378084046352",
+          "parameter_name": "secret_name",
+          "parameter_value": "bh-s3-awss3",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 110,
+        "data": {
+          "flow_parameter_id": 110,
+          "flow_id": 6,
+          "parameter_name": "airflow_connection_id",
+          "parameter_value": "aws_default",
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -315,6 +259,62 @@
       },
       {
         "model": "FlowParameter",
+        "pk": 108,
+        "data": {
+          "flow_parameter_id": 108,
+          "flow_id": 6,
+          "parameter_name": "source_prefix",
+          "parameter_value": "file_ingestion",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 107,
+        "data": {
+          "flow_parameter_id": 107,
+          "flow_id": 6,
+          "parameter_name": "bucket_name",
+          "parameter_value": "bh-k3s-poc-staging-378084046352",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 106,
+        "data": {
+          "flow_parameter_id": 106,
+          "flow_id": 6,
+          "parameter_name": "cloud_type",
+          "parameter_value": "aws",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 105,
+        "data": {
+          "flow_parameter_id": 105,
+          "flow_id": 6,
+          "parameter_name": "pipelines",
+          "parameter_value": "[{\"id\": 13, \"name\": \"input_12\", \"pipeline_name\": \"input_12\"}, {\"id\": 14, \"name\": \"silver_raw_input_to_output_load_261210_e3da\", \"pipeline_name\": \"silver_raw_input_to_output_load_261210_e3da\"}]",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
         "pk": 104,
         "data": {
           "flow_parameter_id": 104,
@@ -329,12 +329,12 @@
       },
       {
         "model": "FlowParameter",
-        "pk": 110,
+        "pk": 102,
         "data": {
-          "flow_parameter_id": 110,
+          "flow_parameter_id": 102,
           "flow_id": 6,
-          "parameter_name": "airflow_connection_id",
-          "parameter_value": "aws_default",
+          "parameter_name": "files",
+          "parameter_value": "[{\"key\": \"file_ingestion/input.csv\", \"base_name\": \"input.csv\", \"source_name\": \"input\", \"relative_key\": \"input.csv\", \"size_bytes\": 403}]",
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -494,62 +494,35 @@
                     }
                   ],
                   "airflow_connection_id": "aws_default",
-                  "compute_type": "EMR",
+                  "compute_type": "KUBERNETES",
                   "cloud_type": "aws",
                   "compute_id": "<<compute_id>>",
-                  "compute_config_id": 1,
+                  "compute_config_id": 2,
                   "compute_config": {
-                    "compute_config_id": 1,
-                    "compute_config_name": "compute_new",
-                    "compute_type": "EMR",
+                    "compute_config_id": 2,
+                    "compute_config_name": "kubernetes",
+                    "compute_type": "KUBERNETES",
                     "bh_env_id": 1001,
                     "compute_config": {
-                      "emr_version": "emr-7.6.0",
-                      "custom_image_uri": null,
-                      "instance_type": "m5.xlarge",
-                      "master_instance_type": "m5.xlarge",
-                      "core_instance_type": "m5.xlarge",
-                      "worker_count": 1,
-                      "idle_timeout_seconds": 300,
-                      "aws_logs_uri": "bh-emr-logs-378084046352-us-east-1/emr",
-                      "ec2_subnet_id": " subnet-0fc4a4d5915207901",
-                      "emr_master_security_group": "sg-08f81e37cb15b6b51",
-                      "emr_slave_security_group": "sg-0d877b34cb7626b32",
-                      "service_access_security_group": "sg-07180c5f4f0919b72",
-                      "job_flow_role": "bh-emr-ec2-runtime-role",
-                      "service_role": "bh-emr-service-role",
-                      "additional_master_security_groups": [],
-                      "additional_slave_security_groups": [],
-                      "ec2_key_name": null,
-                      "init_script_file_name": null,
-                      "applications": [
-                        "Spark"
-                      ],
-                      "aws_cloud_connection": null,
-                      "region": "us-east-1",
-                      "existing_cluster_id": null,
-                      "emr_deployment_type": "EMR_ON_EC2",
-                      "auto_scaling_role": null,
-                      "bh_tags": [],
-                      "pool_enabled": false,
-                      "pool_max_size": 2,
-                      "pool_max_concurrent_leases": 1,
-                      "pool_lease_ttl_minutes": 30,
-                      "pool_heartbeat_interval_seconds": 120,
-                      "pool_starting_timeout_minutes": 30,
-                      "pool_acquire_wait_seconds": 300,
-                      "additional_properties": null,
-                      "additional_config": null,
-                      "spark_custom_listener": {
-                        "enabled": false,
-                        "output_base": "",
-                        "openlineage_enabled": true,
-                        "adaptive_enabled": true,
-                        "analyze_on_cluster": true,
-                        "python_executable": "/databricks/python3/bin/python3",
-                        "init_script": "/Workspace/Shared/dev-utils/scripts/install-plan-listener.sh",
-                        "blob_secrets_scope": null
-                      }
+                      "cloud_type": "aws",
+                      "cluster_name": "bh-k3s-master",
+                      "namespace": "spark-operator",
+                      "service_account": "spark-workload",
+                      "runtime": "spark",
+                      "spark_image": "058264070106.dkr.ecr.us-east-1.amazonaws.com/bh-docker-public/bh-transformation-utils/pyspark_slim:1.0.0-77-rc",
+                      "python_image": "058264070106.dkr.ecr.us-east-1.amazonaws.com/bh-docker-public/bh-transformation-utils/python:latest",
+                      "duckdb_image": null,
+                      "node_pools": [
+                        {
+                          "name": "spark-default",
+                          "machine_type": "k3s",
+                          "cores": 4,
+                          "memory_gb": 16,
+                          "labels": {},
+                          "taints": [],
+                          "pod_labels": {}
+                        }
+                      ]
                     }
                   }
                 },
@@ -570,7 +543,6 @@
                 }
               ],
               "bh_environment_id": 1001,
-              "template_parameters": [],
               "ingestion_group_id": 12,
               "bh_project_id": 3,
               "bh_environment_name": "AWS Development",
