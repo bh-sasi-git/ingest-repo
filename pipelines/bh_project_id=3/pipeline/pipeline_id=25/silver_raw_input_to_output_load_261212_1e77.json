@@ -1,0 +1,385 @@
+{
+  "created_at": "2026-12-12T03:25:15.724651Z",
+  "updated_at": "2026-12-12T03:28:44.848929Z",
+  "created_by": "sasikumar@bighammer.ai",
+  "updated_by": "sasikumar@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 25,
+  "pipeline_name": "silver_raw_input_to_output_load_261212_1e77",
+  "pipeline_key": "silver_raw_input_to_output_load_261212_1e77",
+  "bh_project_id": 3,
+  "notes": "",
+  "tags": {
+    "data_domain_id": 2,
+    "data_domain_name": "sales",
+    "source_count": 1,
+    "target_count": 1
+  },
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "NEW_PROJECT",
+  "bh_github_username": "bh-sasi-git",
+  "pipeline_json": {
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "name": "silver_raw_input_to_output_load_261212_1e77",
+    "description": "Requirement Pipeline",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "mode": "ENGINE",
+    "parameters": [],
+    "connections": {
+      "aws-s3": {
+        "connection_config_id": 1,
+        "name": "aws-s3",
+        "connection_config_name": "aws-s3",
+        "connection_type": "S3",
+        "file_path_prefix": "",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "secret_name": "bh-s3-awss3"
+      },
+      "gluecatalog": {
+        "connection_config_id": 3,
+        "name": "gluecatalog",
+        "connection_config_name": "gluecatalog",
+        "connection_type": "AWS Glue Catalog",
+        "secret_name": "bh-awsglue-gluecatalog"
+      }
+    },
+    "sources": {
+      "input": {
+        "data_src_id": 62,
+        "name": "input",
+        "source_type": "File",
+        "file_name": "s3://bh-k3s-poc-staging-378084046352/input",
+        "connection": {
+          "$ref": "#/connections/aws-s3"
+        },
+        "fields": [
+          "id",
+          "name",
+          "age",
+          "address",
+          "dob",
+          "corrupt_record",
+          "batch_id",
+          "feed_name",
+          "ingest_ts",
+          "ingest_year",
+          "ingest_month",
+          "ingest_day",
+          "created_ts",
+          "updated_ts"
+        ],
+        "schema": [
+          {
+            "name": "id",
+            "type": "long",
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "age",
+            "type": "long",
+            "nullable": false
+          },
+          {
+            "name": "address",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "dob",
+            "type": "date",
+            "nullable": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "biginteger",
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true
+          }
+        ],
+        "db_schema": "staging"
+      }
+    },
+    "targets": {
+      "output": {}
+    },
+    "transformations": [
+      {
+        "name": "input",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/input"
+        },
+        "rename_columns": {
+          "id": "id_src_1",
+          "name": "name_src_1",
+          "age": "age_src_1",
+          "address": "address_src_1",
+          "dob": "dob_src_1",
+          "corrupt_record": "corrupt_record_src_1",
+          "batch_id": "batch_id_src_1",
+          "feed_name": "feed_name_src_1",
+          "ingest_ts": "ingest_ts_src_1",
+          "ingest_year": "ingest_year_src_1",
+          "ingest_month": "ingest_month_src_1",
+          "ingest_day": "ingest_day_src_1",
+          "created_ts": "created_ts_src_1",
+          "updated_ts": "updated_ts_src_1"
+        },
+        "schema": [
+          {
+            "name": "id",
+            "type": "long",
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "age",
+            "type": "long",
+            "nullable": false
+          },
+          {
+            "name": "address",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "dob",
+            "type": "date",
+            "nullable": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "biginteger",
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true
+          }
+        ],
+        "read_options": {
+          "header": true
+        }
+      },
+      {
+        "name": "output",
+        "transformation": "Writer",
+        "dependent_on": [
+          "output_final"
+        ],
+        "target": {
+          "$ref": "#/targets/output"
+        },
+        "write_options": {}
+      },
+      {
+        "name": "output_final",
+        "transformation": "Expression",
+        "dependent_on": [
+          "OutputExpression"
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "address",
+          "age",
+          "batch_id",
+          "dob",
+          "id",
+          "name"
+        ]
+      },
+      {
+        "name": "input_MaxBatchExpr",
+        "transformation": "Expression",
+        "dependent_on": [
+          "input"
+        ],
+        "derived_fields": [
+          {
+            "name": "max_batch_id",
+            "expression": "max(batch_id_src_1) OVER ()"
+          }
+        ]
+      },
+      {
+        "name": "input_IngestFilter",
+        "transformation": "Filter",
+        "dependent_on": [
+          "input_MaxBatchExpr"
+        ],
+        "condition": "batch_id_src_1 = max_batch_id AND (corrupt_record_src_1 IS NULL OR corrupt_record_src_1 = '')"
+      },
+      {
+        "name": "OutputExpression",
+        "transformation": "Expression",
+        "dependent_on": [
+          "input_IngestFilter"
+        ],
+        "derived_fields": [
+          {
+            "name": "id",
+            "expression": "CAST(coalesce(id_src_1, 0) AS Integer)"
+          },
+          {
+            "name": "name",
+            "expression": "coalesce(name_src_1, '')"
+          },
+          {
+            "name": "age",
+            "expression": "CAST(coalesce(age_src_1, 0) AS Integer)"
+          },
+          {
+            "name": "address",
+            "expression": "coalesce(address_src_1, '')"
+          },
+          {
+            "name": "dob",
+            "expression": "dob_src_1"
+          },
+          {
+            "name": "batch_id",
+            "expression": "batch_id_src_1"
+          }
+        ],
+        "select_columns": [
+          "id",
+          "name",
+          "age",
+          "address",
+          "dob",
+          "batch_id"
+        ]
+      }
+    ],
+    "batch_control": {
+      "enabled": true,
+      "feed_name": "test0002",
+      "business_date": "2026-12-12",
+      "stages": [
+        "silver_raw"
+      ],
+      "stage_to_transformations": {
+        "silver_raw": [
+          "input",
+          "input_MaxBatchExpr",
+          "input_IngestFilter",
+          "OutputExpression",
+          "output_final",
+          "output"
+        ]
+      },
+      "require_input_acceptance": true,
+      "auto_accept_input_on_batch_init": true,
+      "seed_stage_rows": true,
+      "delivery_id": "test0002_2026-12-12",
+      "storage": {
+        "namespace": {
+          "catalog": "main",
+          "schema": "control"
+        },
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        }
+      }
+    }
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "requirement",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_parameters": []
+}
