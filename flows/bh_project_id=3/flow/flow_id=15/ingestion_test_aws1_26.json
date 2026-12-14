@@ -1,0 +1,365 @@
+{
+  "created_at": "2026-12-14T11:15:13.289251Z",
+  "updated_at": "2026-12-14T11:15:13.289251Z",
+  "created_by": "sasikumar@bighammer.ai",
+  "updated_by": "sasikumar@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "flow_id": 15,
+  "flow_name": "ingestion_test_aws1_26",
+  "flow_key": "ingestion_test_aws1_26",
+  "recipient_email": {},
+  "notes": "ingestion_test_aws1",
+  "tags": null,
+  "status": "active",
+  "bh_project_name": "NEW_PROJECT",
+  "bh_project_id": 3,
+  "alert_settings": {
+    "on_job_start": false,
+    "on_job_failure": false,
+    "on_job_success": false,
+    "long_running": false
+  },
+  "_graph": {
+    "root": {
+      "model": "Flow",
+      "pk": 15
+    },
+    "nodes": [
+      {
+        "model": "Flow",
+        "pk": 15,
+        "data": {
+          "flow_id": 15,
+          "flow_name": "ingestion_test_aws1_26",
+          "flow_key": "ingestion_test_aws1_26",
+          "bh_project_id": 3,
+          "recipient_email": {},
+          "notes": "ingestion_test_aws1",
+          "tags": null,
+          "status": "active",
+          "alert_settings": {
+            "on_job_start": false,
+            "on_job_failure": false,
+            "on_job_success": false,
+            "long_running": false
+          },
+          "bh_bundle_id": null,
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowPipelineMapping",
+        "pk": 26,
+        "data": {
+          "flow_pipeline_mapping_id": 26,
+          "flow_id": 15,
+          "pipeline_id": 34,
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowPipelineMapping",
+        "pk": 25,
+        "data": {
+          "flow_pipeline_mapping_id": 25,
+          "flow_id": 15,
+          "pipeline_id": 33,
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 199,
+        "data": {
+          "flow_parameter_id": 199,
+          "flow_id": 15,
+          "parameter_name": "task_id_to_watch",
+          "parameter_value": "run_job",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 198,
+        "data": {
+          "flow_parameter_id": 198,
+          "flow_id": 15,
+          "parameter_name": "suffix",
+          "parameter_value": ".json",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 197,
+        "data": {
+          "flow_parameter_id": 197,
+          "flow_id": 15,
+          "parameter_name": "prefix",
+          "parameter_value": "logs/",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 196,
+        "data": {
+          "flow_parameter_id": 196,
+          "flow_id": 15,
+          "parameter_name": "parallelization_factor",
+          "parameter_value": 1,
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 195,
+        "data": {
+          "flow_parameter_id": 195,
+          "flow_id": 15,
+          "parameter_name": "execute_in_parallel",
+          "parameter_value": false,
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 200,
+        "data": {
+          "flow_parameter_id": 200,
+          "flow_id": 15,
+          "parameter_name": "compute_type",
+          "parameter_value": "EMR",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 201,
+        "data": {
+          "flow_parameter_id": 201,
+          "flow_id": 15,
+          "parameter_name": "cloud_type",
+          "parameter_value": "aws",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowDefinition",
+        "pk": 15,
+        "data": {
+          "flow_definition_id": 15,
+          "flow_id": 15,
+          "flow_json": {
+            "flowJson": {
+              "$schema": "https://json-schema.org/draft-07/schema#",
+              "name": "ingestion_test_aws1_26",
+              "flow_name": "ingestion_test_aws1_26",
+              "flow_id": 15,
+              "flow_key": "ingestion_test_aws1_26",
+              "flow_type": "INGESTION",
+              "description": "ingestion_test_aws1",
+              "version": "1.0.0",
+              "project_id": 3,
+              "project_name": "NEW_PROJECT",
+              "cron_expression": null,
+              "tenant_id": 1,
+              "flow_tags": [
+                {
+                  "key": "drn",
+                  "value": "12346"
+                },
+                {
+                  "key": "environment",
+                  "value": "dev"
+                }
+              ],
+              "parameters": [],
+              "tasks": [
+                {
+                  "task_id": "Create Compute",
+                  "type": "CreateCompute",
+                  "depends_on": [],
+                  "airflow_connection_id": "aws_default",
+                  "compute_type": "EMR",
+                  "cloud_type": "aws",
+                  "compute_config": {
+                    "emr_version": "emr-7.6.0",
+                    "custom_image_uri": null,
+                    "instance_type": "m5.xlarge",
+                    "master_instance_type": "m5.xlarge",
+                    "core_instance_type": "m5.xlarge",
+                    "worker_count": 1,
+                    "idle_timeout_seconds": 300,
+                    "aws_logs_uri": "s3://bh-emr-logs-378084046352-us-east-1/emr/",
+                    "ec2_subnet_id": "subnet-0fc4a4d5915207901",
+                    "emr_master_security_group": "sg-08f81e37cb15b6b51",
+                    "emr_slave_security_group": "sg-0d877b34cb7626b32",
+                    "service_access_security_group": "sg-07180c5f4f0919b72",
+                    "job_flow_role": "bh-emr-ec2-runtime-role",
+                    "service_role": "bh-emr-service-role",
+                    "additional_master_security_groups": [],
+                    "additional_slave_security_groups": [],
+                    "ec2_key_name": null,
+                    "init_script_file_name": null,
+                    "applications": [
+                      "Spark"
+                    ],
+                    "aws_cloud_connection": null,
+                    "region": "us-east-1",
+                    "existing_cluster_id": null,
+                    "emr_deployment_type": "EMR_ON_EC2",
+                    "auto_scaling_role": null,
+                    "bh_tags": [],
+                    "pool_enabled": true,
+                    "pool_max_size": 2,
+                    "pool_max_concurrent_leases": 1,
+                    "pool_lease_ttl_minutes": 30,
+                    "pool_heartbeat_interval_seconds": 120,
+                    "pool_starting_timeout_minutes": 30,
+                    "pool_acquire_wait_seconds": 300,
+                    "additional_properties": null,
+                    "additional_config": null,
+                    "spark_custom_listener": {
+                      "enabled": false,
+                      "output_base": "",
+                      "openlineage_enabled": true,
+                      "adaptive_enabled": true,
+                      "analyze_on_cluster": true,
+                      "python_executable": "/databricks/python3/bin/python3",
+                      "init_script": "/Workspace/Shared/dev-utils/scripts/install-plan-listener.sh",
+                      "blob_secrets_scope": null
+                    },
+                    "compute_config_name": "compute_new"
+                  },
+                  "cluster_name": "compute_new",
+                  "output_variables": [
+                    {
+                      "id": "compute_id",
+                      "label": "Cluster / job identifier",
+                      "xcom_key": "return_value"
+                    }
+                  ],
+                  "name": "Create_Compute",
+                  "nodeId": "create_compute_Create Compute"
+                },
+                {
+                  "task_id": "Run Jobs_input_8b54o_26",
+                  "type": "SubmitJob",
+                  "depends_on": [
+                    "Create Compute"
+                  ],
+                  "bh_project_name": "NEW_PROJECT",
+                  "pipeline_key": "input_8b54o_26",
+                  "pipeline_name": "input_8b54o_26",
+                  "pipeline_id": 33,
+                  "compute_binding": {
+                    "source_task_id": "Create Compute",
+                    "source_output_id": "compute_id"
+                  },
+                  "compute_type": "EMR",
+                  "cloud_type": "aws",
+                  "airflow_connection_id": "aws_default",
+                  "name": "Submit_Job",
+                  "nodeId": "Submit_Job_Run Jobs_input_8b54o_26"
+                },
+                {
+                  "task_id": "Run Jobs_silver_raw_input_8b54o_to_output_261214_ac4b",
+                  "type": "SubmitJob",
+                  "depends_on": [
+                    "Run Jobs_input_8b54o_26"
+                  ],
+                  "bh_project_name": "NEW_PROJECT",
+                  "pipeline_key": "silver_raw_input_8b54o_to_output_261214_ac4b",
+                  "pipeline_name": "silver_raw_input_8b54o_to_output_261214_ac4b",
+                  "pipeline_id": 34,
+                  "compute_binding": {
+                    "source_task_id": "Create Compute",
+                    "source_output_id": "compute_id"
+                  },
+                  "compute_type": "EMR",
+                  "cloud_type": "aws",
+                  "airflow_connection_id": "aws_default",
+                  "name": "Submit_Job_2",
+                  "nodeId": "Submit_Job_Run Jobs_silver_raw_input_8b54o_to_output_261214_ac4b"
+                },
+                {
+                  "task_id": "Delete Compute",
+                  "type": "DeleteCompute",
+                  "depends_on": [
+                    "Run Jobs_silver_raw_input_8b54o_to_output_261214_ac4b"
+                  ],
+                  "airflow_connection_id": "aws_default",
+                  "compute_type": "EMR",
+                  "cloud_type": "aws",
+                  "compute_binding": {
+                    "source_task_id": "Create Compute",
+                    "source_output_id": "compute_id"
+                  },
+                  "name": "Delete_Compute",
+                  "nodeId": "delete_compute_Delete Compute"
+                }
+              ],
+              "bh_environment_id": 1001,
+              "template_parameters": []
+            }
+          },
+          "schema_id": null,
+          "dag_code": "\nfrom airflow import DAG\nfrom datetime import datetime, timedelta\nfrom airflow_plugins.dag_task_definitions.common_task import CommonTask\nfrom airflow_plugins.dag_task_definitions.lineage_task import LineageTask\nimport airflow_plugins.dag_task_definitions.feed_control_callbacks as feed_control_callbacks\n\ncommon_task = CommonTask(dag_id='ingestion_test_aws1_26_15', dag_params={})\nlineage_task = LineageTask(dag_id='ingestion_test_aws1_26_15', dag_params={})\n\ndefault_args = {\n    'owner': 'bh',\n    'start_date': datetime.now() - timedelta(days=1),\n    'retries': 0\n}\n\nwith DAG(\n    dag_id='ingestion_test_aws1_26_15',\n    default_args=default_args,\n    schedule=None,\n    catchup=False,\n    tags=['12346', 'dev'],\n    params={\n    \"customer_root_base\": \"s3://bh-dev-utils\",\n    \"pipelines_base_path\": \"s3://bh-dev-utils/pipelines\",\n    \"runtime_params_base_path\": \"s3://bh-dev-utils/runtime_params\",\n    \"bh_environment_name\": \"AWS Development\",\n    \"bh_environment_id\": 1001,\n    \"bh_kc_secret_url\": \"/bh/app/testk3s/aws/keycloak/1001/v1/secrets\",\n    \"cloud_type\": \"aws\",\n    \"cloud_provider\": \"AWS\",\n    \"engine_version\": \"3.2.6\",\n    \"driver_jars\": \"postgresql-42.7.12.jar\"\n}\n) as dag:\n\n\n    from airflow.operators.python import PythonOperator\n    start_flow_task = PythonOperator(\n        task_id='start_flow_task',\n        python_callable=common_task.start_dag_task,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n        params = {\n            'flow_id': 15,\n            'flow_name': 'ingestion_test_aws1_26',\n            'flow_key': 'ingestion_test_aws1_26',\n            'bh_project_id': 3,\n            'project_name': 'NEW_PROJECT',\n            'flow_tags': [{'key': 'drn', 'value': '12346'}, {'key': 'environment', 'value': 'dev'}],\n            'flow_type': 'INGESTION',\n            'tenant_id': 1,\n            'flow_status': 'In Progress',\n        }\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import acquire_emr_compute_pool\n\n    _acquire_params = {\n        \"compute_config_id\": 1,\n        \"airflow_connection_id\": \"aws_default\",\n        \"ingestion_group_id\": None,\n        \"flow_id\": 15,\n        \"pool_namespace\": \"default\"\n    }\n    create_compute = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='create_compute',\n        python_callable=acquire_emr_compute_pool,\n        params=_acquire_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import submit_job_to_emr_cluster\n\n    _submit_params = {\n        \"compute_task_id\": \"create_compute\",\n        \"step_config\": {\n            \"name\": \"{{ dag.dag_id }}_run_jobs_input_8b54o_26_{{ ts_nodash }}\",\n            \"job_type\": \"pyspark\",\n            \"python_file\": \"s3://bh-dev-utils/pipelines/main.py\",\n            \"main_python_file\": \"s3://bh-dev-utils/pipelines/main.py\",\n            \"parameters\": [\n                \"s3://bh-dev-utils/pipelines/bh_project_id=3/pipeline/pipeline_id=33/input_8b54o_26.json\",\n                \"aws\",\n                \"s3://bh-dev-utils/schemas\"\n            ],\n            \"args\": [\n                \"s3://bh-dev-utils/pipelines/bh_project_id=3/pipeline/pipeline_id=33/input_8b54o_26.json\",\n                \"aws\",\n                \"s3://bh-dev-utils/schemas\"\n            ],\n            \"action_on_failure\": \"CONTINUE\"\n        },\n        \"pool_enabled\": True,\n        \"airflow_connection_id\": \"aws_default\",\n        \"ingestion_group_id\": None,\n        \"flow_id\": 15,\n        \"pipeline_id\": 33,\n        \"pipeline_name\": \"input_8b54o_26\",\n        \"pipeline_key\": \"input_8b54o_26\",\n        \"pool_heartbeat_interval_seconds\": 120,\n        \"pool_release_lease\": False,\n        \"compute_xcom_key\": \"return_value\",\n        \"facts_source\": \"emr\"\n    }\n    run_jobs_input_8b54o_26 = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='run_jobs_input_8b54o_26',\n        python_callable=submit_job_to_emr_cluster,\n        params=_submit_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import submit_job_to_emr_cluster\n\n    _submit_params = {\n        \"compute_task_id\": \"create_compute\",\n        \"step_config\": {\n            \"name\": \"{{ dag.dag_id }}_run_jobs_silver_raw_input_8b54o_to_output_261214_ac4b_{{ ts_nodash }}\",\n            \"job_type\": \"pyspark\",\n            \"python_file\": \"s3://bh-dev-utils/pipelines/main.py\",\n            \"main_python_file\": \"s3://bh-dev-utils/pipelines/main.py\",\n            \"parameters\": [\n                \"s3://bh-dev-utils/pipelines/bh_project_id=3/pipeline/pipeline_id=34/silver_raw_input_8b54o_to_output_261214_ac4b.json\",\n                \"aws\",\n                \"s3://bh-dev-utils/schemas\"\n            ],\n            \"args\": [\n                \"s3://bh-dev-utils/pipelines/bh_project_id=3/pipeline/pipeline_id=34/silver_raw_input_8b54o_to_output_261214_ac4b.json\",\n                \"aws\",\n                \"s3://bh-dev-utils/schemas\"\n            ],\n            \"action_on_failure\": \"CONTINUE\"\n        },\n        \"pool_enabled\": True,\n        \"airflow_connection_id\": \"aws_default\",\n        \"ingestion_group_id\": None,\n        \"flow_id\": 15,\n        \"pipeline_id\": 34,\n        \"pipeline_name\": \"silver_raw_input_8b54o_to_output_261214_ac4b\",\n        \"pipeline_key\": \"silver_raw_input_8b54o_to_output_261214_ac4b\",\n        \"pool_heartbeat_interval_seconds\": 120,\n        \"pool_release_lease\": True,\n        \"compute_xcom_key\": \"return_value\",\n        \"facts_source\": \"emr\"\n    }\n    run_jobs_silver_raw_input_8b54o_to_output_261214_ac4b = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='run_jobs_silver_raw_input_8b54o_to_output_261214_ac4b',\n        python_callable=submit_job_to_emr_cluster,\n        params=_submit_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import safety_release_emr_compute_pool\n\n    _release_params = {\n        \"compute_task_id\": \"create_compute\",\n        \"ingestion_group_id\": None,\n        \"flow_id\": 15\n    }\n    delete_compute = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='delete_compute',\n        python_callable=safety_release_emr_compute_pool,\n        params=_release_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n        trigger_rule='all_done',\n    )\n\n\n    from airflow.operators.python import PythonOperator\n    end_flow_task = PythonOperator(\n        task_id='end_flow_task',\n        pre_execute=common_task.pre_execute_callback,\n        python_callable=common_task.end_dag_task,\n        on_success_callback=common_task.flow_success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    start_flow_task >> create_compute\n    create_compute >> run_jobs_input_8b54o_26\n    run_jobs_input_8b54o_26 >> run_jobs_silver_raw_input_8b54o_to_output_261214_ac4b\n    create_compute >> run_jobs_silver_raw_input_8b54o_to_output_261214_ac4b\n    run_jobs_silver_raw_input_8b54o_to_output_261214_ac4b >> delete_compute\n    create_compute >> delete_compute\n    delete_compute >> end_flow_task\n",
+          "dag_flow_json_hash": "623c251c87918fe642c968d181b5c5274832cb839b2d6abe1b077281c3ea5381",
+          "dag_generated_at": "2026-12-14 11:15:16.020463+00:00",
+          "dag_generation_error": null,
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowDeployment",
+        "pk": 15,
+        "data": {
+          "flow_deployment_id": 15,
+          "flow_id": 15,
+          "bh_env_id": 1001,
+          "bh_airflow_id": null,
+          "flow_version_id": null,
+          "schema_id": null,
+          "cron_expression": null,
+          "last_deployed_at": null,
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      }
+    ]
+  }
+}
