@@ -1,0 +1,203 @@
+{
+  "created_at": "2026-12-15T03:29:48.582291Z",
+  "updated_at": "2026-12-15T03:33:39.786545Z",
+  "created_by": "sasikumar@bighammer.ai",
+  "updated_by": "sasikumar@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 36,
+  "pipeline_name": "silver_raw_s3_to_glue_catalog_261215_e260",
+  "pipeline_key": "silver_raw_s3_to_glue_catalog_261215_e260",
+  "bh_project_id": 3,
+  "notes": "",
+  "tags": {
+    "data_domain_id": 2,
+    "data_domain_name": "sales",
+    "source_count": 1,
+    "target_count": 1
+  },
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "NEW_PROJECT",
+  "bh_github_username": "bh-sasi-git",
+  "pipeline_json": {
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "name": "silver_raw_s3_to_glue_catalog_261215_e260",
+    "description": "Requirement Pipeline",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "mode": "ENGINE",
+    "parameters": [],
+    "connections": {
+      "gluecatalog": {
+        "connection_config_id": 3,
+        "name": "gluecatalog",
+        "connection_config_name": "gluecatalog",
+        "connection_type": "AWS Glue Catalog",
+        "secret_name": "bh-awsglue-gluecatalog"
+      }
+    },
+    "sources": {
+      "input_8b54o_g2mvj": {}
+    },
+    "targets": {
+      "output": {}
+    },
+    "transformations": [
+      {
+        "name": "input_8b54o_g2mvj",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/input_8b54o_g2mvj"
+        },
+        "rename_columns": {
+          "id": "id_src_1",
+          "name": "name_src_1",
+          "age": "age_src_1",
+          "address": "address_src_1",
+          "dob": "dob_src_1",
+          "batch_id": "batch_id_src_1"
+        },
+        "file_type": "CSV",
+        "file_name": "input_8b54o_g2mvj",
+        "read_options": {}
+      },
+      {
+        "name": "output",
+        "transformation": "Writer",
+        "dependent_on": [
+          "output_final"
+        ],
+        "target": {
+          "$ref": "#/targets/output"
+        },
+        "write_options": {}
+      },
+      {
+        "name": "output_final",
+        "transformation": "Expression",
+        "dependent_on": [
+          "ExpressionMap"
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "address",
+          "age",
+          "batch_id",
+          "dob",
+          "id",
+          "name",
+          "source_system_id"
+        ]
+      },
+      {
+        "name": "input_8b54o_g2mvj_MaxBatchExpr",
+        "transformation": "Expression",
+        "dependent_on": [
+          "input_8b54o_g2mvj"
+        ],
+        "derived_fields": [
+          {
+            "name": "max_batch_id",
+            "expression": "max(batch_id_src_1) OVER ()"
+          }
+        ]
+      },
+      {
+        "name": "input_8b54o_g2mvj_IngestFilter",
+        "transformation": "Filter",
+        "dependent_on": [
+          "input_8b54o_g2mvj_MaxBatchExpr"
+        ],
+        "condition": "batch_id_src_1 = max_batch_id"
+      },
+      {
+        "name": "ExpressionMap",
+        "transformation": "Expression",
+        "dependent_on": [
+          "input_8b54o_g2mvj_IngestFilter"
+        ],
+        "derived_fields": [
+          {
+            "name": "id",
+            "expression": "CAST(id_src_1 AS Integer)"
+          },
+          {
+            "name": "name",
+            "expression": "name_src_1"
+          },
+          {
+            "name": "age",
+            "expression": "CAST(age_src_1 AS Integer)"
+          },
+          {
+            "name": "address",
+            "expression": "address_src_1"
+          },
+          {
+            "name": "dob",
+            "expression": "dob_src_1"
+          },
+          {
+            "name": "source_system_id",
+            "expression": "CAST(id_src_1 AS Integer)"
+          },
+          {
+            "name": "batch_id",
+            "expression": "batch_id_src_1"
+          }
+        ],
+        "select_columns": [
+          "id",
+          "name",
+          "age",
+          "address",
+          "dob",
+          "source_system_id",
+          "batch_id"
+        ]
+      }
+    ],
+    "batch_control": {
+      "enabled": true,
+      "feed_name": "new_env_test1",
+      "stages": [
+        "silver_raw"
+      ],
+      "stage_to_transformations": {
+        "silver_raw": [
+          "input_8b54o_g2mvj",
+          "input_8b54o_g2mvj_MaxBatchExpr",
+          "input_8b54o_g2mvj_IngestFilter",
+          "ExpressionMap",
+          "output_final",
+          "output"
+        ]
+      },
+      "require_input_acceptance": true,
+      "auto_accept_input_on_batch_init": true,
+      "seed_stage_rows": true,
+      "storage": {
+        "namespace": {
+          "catalog": "main",
+          "schema": "control"
+        },
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        }
+      }
+    }
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "requirement",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_parameters": []
+}

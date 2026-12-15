@@ -50,7 +50,7 @@ with DAG(
             'bh_project_id': 3,
             'project_name': 'NEW_PROJECT',
             'flow_tags': [{'key': 'drn', 'value': '12346'}, {'key': 'environment', 'value': 'dev'}],
-            'flow_type': 'INGESTION',
+            'flow_type': 'DATA_PIPELINE',
             'tenant_id': 1,
             'flow_status': 'In Progress',
         }
@@ -62,7 +62,7 @@ with DAG(
     _acquire_params = {
         "compute_config_id": 1,
         "airflow_connection_id": "aws_default",
-        "ingestion_group_id": None,
+        "ingestion_group_id": 27,
         "flow_id": 16,
         "pool_namespace": "default"
     }
@@ -99,7 +99,7 @@ with DAG(
         },
         "pool_enabled": True,
         "airflow_connection_id": "aws_default",
-        "ingestion_group_id": None,
+        "ingestion_group_id": 27,
         "flow_id": 16,
         "pipeline_id": 35,
         "pipeline_name": "input_8b54o_27",
@@ -142,7 +142,7 @@ with DAG(
         },
         "pool_enabled": True,
         "airflow_connection_id": "aws_default",
-        "ingestion_group_id": None,
+        "ingestion_group_id": 27,
         "flow_id": 16,
         "pipeline_id": 36,
         "pipeline_name": "silver_raw_s3_to_glue_catalog_261215_e260",
@@ -166,7 +166,7 @@ with DAG(
 
     _release_params = {
         "compute_task_id": "create_compute",
-        "ingestion_group_id": None,
+        "ingestion_group_id": 27,
         "flow_id": 16
     }
     delete_compute = PythonOperator(
