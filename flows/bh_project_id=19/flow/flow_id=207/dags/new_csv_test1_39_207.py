@@ -50,7 +50,7 @@ with DAG(
             'bh_project_id': 19,
             'project_name': 'NEW_PROJEcT_aws',
             'flow_tags': [{'key': 'drn', 'value': '12346'}, {'key': 'environment', 'value': 'dev'}],
-            'flow_type': 'INGESTION',
+            'flow_type': 'DATA_PIPELINE',
             'tenant_id': 12,
             'flow_status': 'In Progress',
         }
@@ -62,7 +62,7 @@ with DAG(
     _acquire_params = {
         "compute_config_id": 21,
         "airflow_connection_id": "aws_default",
-        "ingestion_group_id": None,
+        "ingestion_group_id": 39,
         "flow_id": 207,
         "pool_namespace": "default"
     }
@@ -99,7 +99,7 @@ with DAG(
         },
         "pool_enabled": True,
         "airflow_connection_id": "aws_default",
-        "ingestion_group_id": None,
+        "ingestion_group_id": 39,
         "flow_id": 207,
         "pipeline_id": 135,
         "pipeline_name": "sample_39",
@@ -142,7 +142,7 @@ with DAG(
         },
         "pool_enabled": True,
         "airflow_connection_id": "aws_default",
-        "ingestion_group_id": None,
+        "ingestion_group_id": 39,
         "flow_id": 207,
         "pipeline_id": 136,
         "pipeline_name": "silver_raw_sample_to_output_load_261215_9bc4",
@@ -166,7 +166,7 @@ with DAG(
 
     _release_params = {
         "compute_task_id": "create_compute",
-        "ingestion_group_id": None,
+        "ingestion_group_id": 39,
         "flow_id": 207
     }
     delete_compute = PythonOperator(
