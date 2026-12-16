@@ -1,0 +1,539 @@
+{
+  "created_at": "2026-12-16T18:18:32.063364Z",
+  "updated_at": "2026-12-16T18:20:26.349528Z",
+  "created_by": "local18@bighammer.ai",
+  "updated_by": "local18@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 12,
+  "pipeline_id": 144,
+  "pipeline_name": "csv_ingestion333",
+  "pipeline_key": "csv_ingestion333",
+  "bh_project_id": 19,
+  "notes": null,
+  "tags": null,
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "NEW_PROJEcT_aws",
+  "bh_github_username": "bh-sasi-git",
+  "pipeline_json": {
+    "name": "csv_ingestion333",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "parameters": [
+      {
+        "key": "batch_id",
+        "value": "0"
+      },
+      {
+        "key": "input_f0enf",
+        "value": "file_ingestion/input.csv"
+      },
+      {
+        "key": "input_f0enf_4wt0a",
+        "value": "file_ingestion/input.csv"
+      }
+    ],
+    "connections": {
+      "landing_input_f0enf_file_connection_obj132": {
+        "name": "landing_input_f0enf_file_connection_obj132",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-s3-awss33"
+      },
+      "bronze_input_f0enf_db_connection_obj132": {
+        "name": "bronze_input_f0enf_db_connection_obj132",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-awsglue-gluecatalogaws",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/",
+        "aws_region": "us-east-1",
+        "region_name": "us-east-1",
+        "auth_type": "pod_role"
+      },
+      "landing_input_f0enf_4wt0a_file_connection_obj133": {
+        "name": "landing_input_f0enf_4wt0a_file_connection_obj133",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-s3-awss33",
+        "connection_config_id": 111
+      },
+      "bronze_input_f0enf_4wt0a_db_connection_obj133": {
+        "name": "bronze_input_f0enf_4wt0a_db_connection_obj133",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-awsglue-gluecatalogaws",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/",
+        "aws_region": "us-east-1",
+        "region_name": "us-east-1",
+        "auth_type": "pod_role",
+        "connection_config_id": 112
+      }
+    },
+    "sources": {
+      "landing_source_input_f0enf_obj132": {
+        "name": "landing_source_input_f0enf_obj132",
+        "source_type": "File",
+        "file_name": "${input_f0enf}",
+        "connection": {
+          "$ref": "#/connections/landing_input_f0enf_file_connection_obj132"
+        }
+      },
+      "landing_source_input_f0enf_4wt0a_obj133": {
+        "name": "landing_source_input_f0enf_4wt0a_obj133",
+        "source_type": "File",
+        "file_name": "${input_f0enf_4wt0a}",
+        "connection": {
+          "$ref": "#/connections/landing_input_f0enf_4wt0a_file_connection_obj133"
+        },
+        "data_src_id": 302
+      }
+    },
+    "targets": {
+      "bronze_target_input_f0enf_obj132": {
+        "name": "bronze_target_input_f0enf_obj132",
+        "target_type": "Iceberg",
+        "table_name": "input_f0enf",
+        "connection": {
+          "$ref": "#/connections/bronze_input_f0enf_db_connection_obj132"
+        },
+        "load_mode": "append",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "namespace": "default",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/"
+      },
+      "bronze_target_input_f0enf_4wt0a_obj133": {
+        "name": "bronze_target_input_f0enf_4wt0a_obj133",
+        "target_type": "Iceberg",
+        "table_name": "input_f0enf_4wt0a",
+        "connection": {
+          "$ref": "#/connections/bronze_input_f0enf_4wt0a_db_connection_obj133"
+        },
+        "load_mode": "append",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "namespace": "default",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/",
+        "data_src_id": 303
+      }
+    },
+    "transformations": [
+      {
+        "name": "landing_read_input_f0enf_obj132",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/landing_source_input_f0enf_obj132"
+        },
+        "file_type": "CSV",
+        "read_options": {
+          "fetch_size": 10000,
+          "sep": ",",
+          "encoding": "UTF-8",
+          "header": true,
+          "inferSchema": true,
+          "multiLine": false,
+          "mode": "PERMISSIVE",
+          "quote": "\"",
+          "escape": "\\",
+          "dateFormat": "yyyy-MM-dd",
+          "timestampFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS][XXX]",
+          "columnNameOfCorruptRecord": "corrupt_record",
+          "preferDate": true,
+          "enforceSchema": true,
+          "ignoreLeadingWhiteSpace": false,
+          "ignoreTrailingWhiteSpace": false,
+          "nullValue": "",
+          "nanValue": "NaN",
+          "positiveInf": "Inf",
+          "negativeInf": "-Inf",
+          "timestampNTZFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS]",
+          "maxColumns": 20480,
+          "maxCharsPerColumn": -1,
+          "samplingRatio": 1.0,
+          "emptyValue": "",
+          "locale": "en-US",
+          "lineSep": "\n",
+          "unescapedQuoteHandling": "STOP_AT_DELIMITER",
+          "filename_regex": "^input[.]csv$"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata_obj132",
+        "transformation": "Expression",
+        "dependent_on": [
+          "landing_read_input_f0enf_obj132"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'csv_ingestion333'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "corrupt_record",
+            "expression": "cast(null as string)"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "schema_drift_guard_obj132",
+        "transformation": "SchemaDriftGuard",
+        "dependent_on": [
+          "add_lineage_metadata_obj132"
+        ],
+        "schema_version": "v1",
+        "rescued_column": "_rescued_data",
+        "raw_record_column": "_raw_record",
+        "detect_only": false,
+        "persist_quarantine_to_control": true,
+        "version": "1.0.0",
+        "engine_type": "pyspark",
+        "dataset_id": "input_f0enf",
+        "drift_policy": {
+          "new_column": "rescue",
+          "missing_required_column": "fail_batch",
+          "missing_optional_column": "accept",
+          "type_mismatch_required": "quarantine_record",
+          "type_mismatch_optional": "rescue"
+        }
+      },
+      {
+        "name": "bronze_write_input_f0enf_obj132",
+        "transformation": "Writer",
+        "dependent_on": [
+          "schema_drift_guard_obj132"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_input_f0enf_obj132"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      },
+      {
+        "name": "landing_read_input_f0enf_4wt0a_obj133",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/landing_source_input_f0enf_4wt0a_obj133"
+        },
+        "file_type": "CSV",
+        "read_options": {
+          "inferSchema": true,
+          "sep": ",",
+          "encoding": "UTF-8",
+          "header": true,
+          "quote": "\"",
+          "escape": "\\",
+          "preferDate": true,
+          "enforceSchema": true,
+          "ignoreLeadingWhiteSpace": false,
+          "ignoreTrailingWhiteSpace": false,
+          "nullValue": "",
+          "nanValue": "NaN",
+          "positiveInf": "Inf",
+          "negativeInf": "-Inf",
+          "dateFormat": "yyyy-MM-dd",
+          "timestampFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS][XXX]",
+          "timestampNTZFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS]",
+          "maxColumns": 20480,
+          "maxCharsPerColumn": -1,
+          "mode": "PERMISSIVE",
+          "columnNameOfCorruptRecord": "corrupt_record",
+          "multiLine": false,
+          "samplingRatio": 1.0,
+          "emptyValue": "",
+          "locale": "en-US",
+          "lineSep": "\n",
+          "unescapedQuoteHandling": "STOP_AT_DELIMITER"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata_obj133",
+        "transformation": "Expression",
+        "dependent_on": [
+          "landing_read_input_f0enf_4wt0a_obj133"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'csv_ingestion333'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "corrupt_record",
+            "expression": "cast(null as string)"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "schema_drift_guard_obj133",
+        "transformation": "SchemaDriftGuard",
+        "dependent_on": [
+          "add_lineage_metadata_obj133"
+        ],
+        "schema_version": "v1",
+        "rescued_column": "_rescued_data",
+        "raw_record_column": "_raw_record",
+        "detect_only": false,
+        "persist_quarantine_to_control": true,
+        "version": "1.0.0",
+        "engine_type": "pyspark",
+        "expected_schema": [
+          {
+            "name": "id",
+            "type": "long",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "age",
+            "type": "long",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "address",
+            "type": "string",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "dob",
+            "type": "date",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "batch_id",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          }
+        ],
+        "ignore_columns": [
+          "_raw_record",
+          "_rescued_data",
+          "batch_id",
+          "corrupt_record",
+          "created_ts",
+          "dq_failed_rules",
+          "feed_name",
+          "file_date",
+          "ingest_day",
+          "ingest_month",
+          "ingest_ts",
+          "ingest_year",
+          "ingestion_ts",
+          "source_file_name",
+          "source_row_number",
+          "updated_ts"
+        ],
+        "dataset_id": "input_f0enf_4wt0a",
+        "drift_policy": {
+          "new_column": "rescue",
+          "missing_required_column": "fail_batch",
+          "missing_optional_column": "accept",
+          "type_mismatch_required": "quarantine_record",
+          "type_mismatch_optional": "rescue"
+        }
+      },
+      {
+        "name": "bronze_write_input_f0enf_4wt0a_obj133",
+        "transformation": "Writer",
+        "dependent_on": [
+          "schema_drift_guard_obj133"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_input_f0enf_4wt0a_obj133"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      }
+    ],
+    "description": "File Ingestion Medallion for input_f0enf_obj132"
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "design",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_parameters": [
+    {
+      "created_at": "2026-12-16T18:18:32.422082Z",
+      "updated_at": "2026-12-16T18:18:32.422082Z",
+      "created_by": "local18@bighammer.ai",
+      "updated_by": "local18@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 969,
+      "pipeline_id": 144,
+      "parameter_name": "batch_id",
+      "parameter_value": "0",
+      "parameter_type": "USER",
+      "tenant_id": 12
+    },
+    {
+      "created_at": "2026-12-16T18:18:32.473098Z",
+      "updated_at": "2026-12-16T18:18:32.473098Z",
+      "created_by": "local18@bighammer.ai",
+      "updated_by": "local18@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 970,
+      "pipeline_id": 144,
+      "parameter_name": "input_f0enf",
+      "parameter_value": "file_ingestion/input.csv",
+      "parameter_type": "USER",
+      "tenant_id": 12
+    },
+    {
+      "created_at": "2026-12-16T18:18:32.509660Z",
+      "updated_at": "2026-12-16T18:18:32.509660Z",
+      "created_by": "local18@bighammer.ai",
+      "updated_by": "local18@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 971,
+      "pipeline_id": 144,
+      "parameter_name": "input_f0enf_4wt0a",
+      "parameter_value": "file_ingestion/input.csv",
+      "parameter_type": "USER",
+      "tenant_id": 12
+    }
+  ]
+}
