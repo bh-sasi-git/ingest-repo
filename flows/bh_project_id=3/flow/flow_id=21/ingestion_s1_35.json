@@ -1,6 +1,6 @@
 {
   "created_at": "2026-12-16T08:18:36.204468Z",
-  "updated_at": "2026-12-16T08:18:36.204468Z",
+  "updated_at": "2026-12-16T08:18:50.501119Z",
   "created_by": "sasikumar@bighammer.ai",
   "updated_by": "sasikumar@bighammer.ai",
   "is_deleted": false,
@@ -10,7 +10,7 @@
   "flow_name": "ingestion_s1_35",
   "flow_key": "ingestion_s1_35",
   "recipient_email": {},
-  "notes": "ingestion_s1",
+  "notes": null,
   "tags": null,
   "status": "active",
   "bh_project_name": "NEW_PROJECT",
@@ -36,7 +36,7 @@
           "flow_key": "ingestion_s1_35",
           "bh_project_id": 3,
           "recipient_email": {},
-          "notes": "ingestion_s1",
+          "notes": null,
           "tags": null,
           "status": "active",
           "alert_settings": {
@@ -77,40 +77,12 @@
       },
       {
         "model": "FlowParameter",
-        "pk": 275,
-        "data": {
-          "flow_parameter_id": 275,
-          "flow_id": 21,
-          "parameter_name": "runtime_params_base_path",
-          "parameter_value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/runtime_params",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
         "pk": 270,
         "data": {
           "flow_parameter_id": 270,
           "flow_id": 21,
           "parameter_name": "task_id_to_watch",
           "parameter_value": "run_job",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 274,
-        "data": {
-          "flow_parameter_id": 274,
-          "flow_id": 21,
-          "parameter_name": "pipelines_base_path",
-          "parameter_value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines",
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -133,12 +105,12 @@
       },
       {
         "model": "FlowParameter",
-        "pk": 273,
+        "pk": 275,
         "data": {
-          "flow_parameter_id": 273,
+          "flow_parameter_id": 275,
           "flow_id": 21,
-          "parameter_name": "customer_root_base",
-          "parameter_value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an",
+          "parameter_name": "runtime_params_base_path",
+          "parameter_value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/runtime_params",
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -161,26 +133,12 @@
       },
       {
         "model": "FlowParameter",
-        "pk": 277,
+        "pk": 274,
         "data": {
-          "flow_parameter_id": 277,
+          "flow_parameter_id": 274,
           "flow_id": 21,
-          "parameter_name": "driver_jars",
-          "parameter_value": "postgresql-42.7.12.jar,iceberg-spark-runtime-3.5_2.12-1.11.0.jar,iceberg-aws-bundle-1.11.0.jar,iceberg-aws-1.11.0.jar,hadoop-aws-3.4.3.jar,spark-excel_2.12-3.5.1_0.20.4.jar",
-          "parameter_type": "USER",
-          "tenant_id": 1,
-          "is_deleted": false,
-          "deleted_by": null
-        }
-      },
-      {
-        "model": "FlowParameter",
-        "pk": 272,
-        "data": {
-          "flow_parameter_id": 272,
-          "flow_id": 21,
-          "parameter_name": "cloud_type",
-          "parameter_value": "aws",
+          "parameter_name": "pipelines_base_path",
+          "parameter_value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines",
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -203,12 +161,54 @@
       },
       {
         "model": "FlowParameter",
+        "pk": 266,
+        "data": {
+          "flow_parameter_id": 266,
+          "flow_id": 21,
+          "parameter_name": "execute_in_parallel",
+          "parameter_value": false,
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
         "pk": 276,
         "data": {
           "flow_parameter_id": 276,
           "flow_id": 21,
           "parameter_name": "engine_version",
           "parameter_value": "3.4.1",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 277,
+        "data": {
+          "flow_parameter_id": 277,
+          "flow_id": 21,
+          "parameter_name": "driver_jars",
+          "parameter_value": "postgresql-42.7.12.jar,iceberg-spark-runtime-3.5_2.12-1.11.0.jar,iceberg-aws-bundle-1.11.0.jar,iceberg-aws-1.11.0.jar,hadoop-aws-3.4.3.jar,spark-excel_2.12-3.5.1_0.20.4.jar",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 273,
+        "data": {
+          "flow_parameter_id": 273,
+          "flow_id": 21,
+          "parameter_name": "customer_root_base",
+          "parameter_value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an",
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -231,12 +231,12 @@
       },
       {
         "model": "FlowParameter",
-        "pk": 266,
+        "pk": 272,
         "data": {
-          "flow_parameter_id": 266,
+          "flow_parameter_id": 272,
           "flow_id": 21,
-          "parameter_name": "execute_in_parallel",
-          "parameter_value": false,
+          "parameter_name": "cloud_type",
+          "parameter_value": "aws",
           "parameter_type": "USER",
           "tenant_id": 1,
           "is_deleted": false,
@@ -273,7 +273,28 @@
                   "value": "dev"
                 }
               ],
-              "parameters": [],
+              "parameters": [
+                {
+                  "key": "customer_root_base",
+                  "value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an"
+                },
+                {
+                  "key": "pipelines_base_path",
+                  "value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines"
+                },
+                {
+                  "key": "runtime_params_base_path",
+                  "value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/runtime_params"
+                },
+                {
+                  "key": "engine_version",
+                  "value": "3.4.1"
+                },
+                {
+                  "key": "driver_jars",
+                  "value": "postgresql-42.7.12.jar,iceberg-spark-runtime-3.5_2.12-1.11.0.jar,iceberg-aws-bundle-1.11.0.jar,iceberg-aws-1.11.0.jar,hadoop-aws-3.4.3.jar,spark-excel_2.12-3.5.1_0.20.4.jar"
+                }
+              ],
               "tasks": [
                 {
                   "task_id": "Create Compute",
@@ -407,13 +428,14 @@
               "driver_jars": "postgresql-42.7.12.jar,iceberg-spark-runtime-3.5_2.12-1.11.0.jar,iceberg-aws-bundle-1.11.0.jar,iceberg-aws-1.11.0.jar,hadoop-aws-3.4.3.jar,spark-excel_2.12-3.5.1_0.20.4.jar",
               "cloud_type": "aws",
               "cloud_provider": "aws",
-              "template_parameters": []
+              "region": "us-east-1",
+              "aws_region": "us-east-1"
             }
           },
           "schema_id": null,
-          "dag_code": "\nfrom airflow import DAG\nfrom datetime import datetime, timedelta\nfrom airflow_plugins.dag_task_definitions.common_task import CommonTask\nfrom airflow_plugins.dag_task_definitions.lineage_task import LineageTask\nimport airflow_plugins.dag_task_definitions.feed_control_callbacks as feed_control_callbacks\n\ncommon_task = CommonTask(dag_id='ingestion_s1_35_21', dag_params={})\nlineage_task = LineageTask(dag_id='ingestion_s1_35_21', dag_params={})\n\ndefault_args = {\n    'owner': 'bh',\n    'start_date': datetime.now() - timedelta(days=1),\n    'retries': 0\n}\n\nwith DAG(\n    dag_id='ingestion_s1_35_21',\n    default_args=default_args,\n    schedule=None,\n    catchup=False,\n    tags=['12346', 'dev'],\n    params={\n    \"customer_root_base\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an\",\n    \"pipelines_base_path\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines\",\n    \"runtime_params_base_path\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/runtime_params\",\n    \"engine_version\": \"3.4.1\",\n    \"driver_jars\": \"postgresql-42.7.12.jar,iceberg-spark-runtime-3.5_2.12-1.11.0.jar,iceberg-aws-bundle-1.11.0.jar,iceberg-aws-1.11.0.jar,hadoop-aws-3.4.3.jar,spark-excel_2.12-3.5.1_0.20.4.jar\",\n    \"bh_environment_name\": \"AWS Development\",\n    \"bh_environment_id\": 1001,\n    \"bh_kc_secret_url\": \"/bh/app/testk3s/aws/keycloak/1001/v3/secrets\",\n    \"region\": \"us-east-1\",\n    \"aws_region\": \"us-east-1\",\n    \"cloud_type\": \"aws\",\n    \"cloud_provider\": \"aws\"\n}\n) as dag:\n\n\n    from airflow.operators.python import PythonOperator\n    start_flow_task = PythonOperator(\n        task_id='start_flow_task',\n        python_callable=common_task.start_dag_task,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n        params = {\n            'flow_id': 21,\n            'flow_name': 'ingestion_s1_35',\n            'flow_key': 'ingestion_s1_35',\n            'bh_project_id': 3,\n            'project_name': 'NEW_PROJECT',\n            'flow_tags': [{'key': 'drn', 'value': '12346'}, {'key': 'environment', 'value': 'dev'}],\n            'flow_type': 'INGESTION',\n            'tenant_id': 1,\n            'flow_status': 'In Progress',\n        }\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import acquire_emr_compute_pool\n\n    _acquire_params = {\n        \"compute_config_id\": 1,\n        \"airflow_connection_id\": \"aws_default\",\n        \"ingestion_group_id\": None,\n        \"flow_id\": 21,\n        \"pool_namespace\": \"default\"\n    }\n    create_compute = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='create_compute',\n        python_callable=acquire_emr_compute_pool,\n        params=_acquire_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import submit_job_to_emr_cluster\n\n    _submit_params = {\n        \"compute_task_id\": \"create_compute\",\n        \"step_config\": {\n            \"name\": \"{{ dag.dag_id }}_run_jobs_sample_z86sm_35_{{ ts_nodash }}\",\n            \"job_type\": \"pyspark\",\n            \"python_file\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py\",\n            \"main_python_file\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py\",\n            \"parameters\": [\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/bh_project_id=3/pipeline/pipeline_id=46/sample_z86sm_35.json\",\n                \"aws\",\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/schemas\"\n            ],\n            \"args\": [\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/bh_project_id=3/pipeline/pipeline_id=46/sample_z86sm_35.json\",\n                \"aws\",\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/schemas\"\n            ],\n            \"action_on_failure\": \"CONTINUE\"\n        },\n        \"pool_enabled\": True,\n        \"airflow_connection_id\": \"aws_default\",\n        \"ingestion_group_id\": None,\n        \"flow_id\": 21,\n        \"pipeline_id\": 46,\n        \"pipeline_name\": \"sample_z86sm_35\",\n        \"pipeline_key\": \"sample_z86sm_35\",\n        \"pool_heartbeat_interval_seconds\": 120,\n        \"pool_release_lease\": False,\n        \"compute_xcom_key\": \"return_value\",\n        \"facts_source\": \"emr\"\n    }\n    run_jobs_sample_z86sm_35 = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='run_jobs_sample_z86sm_35',\n        python_callable=submit_job_to_emr_cluster,\n        params=_submit_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import submit_job_to_emr_cluster\n\n    _submit_params = {\n        \"compute_task_id\": \"create_compute\",\n        \"step_config\": {\n            \"name\": \"{{ dag.dag_id }}_run_jobs_silver_raw_sample_z86sm_to_output_261216_3f92_{{ ts_nodash }}\",\n            \"job_type\": \"pyspark\",\n            \"python_file\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py\",\n            \"main_python_file\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py\",\n            \"parameters\": [\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/bh_project_id=3/pipeline/pipeline_id=47/silver_raw_sample_z86sm_to_output_261216_3f92.json\",\n                \"aws\",\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/schemas\"\n            ],\n            \"args\": [\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/bh_project_id=3/pipeline/pipeline_id=47/silver_raw_sample_z86sm_to_output_261216_3f92.json\",\n                \"aws\",\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/schemas\"\n            ],\n            \"action_on_failure\": \"CONTINUE\"\n        },\n        \"pool_enabled\": True,\n        \"airflow_connection_id\": \"aws_default\",\n        \"ingestion_group_id\": None,\n        \"flow_id\": 21,\n        \"pipeline_id\": 47,\n        \"pipeline_name\": \"silver_raw_sample_z86sm_to_output_261216_3f92\",\n        \"pipeline_key\": \"silver_raw_sample_z86sm_to_output_261216_3f92\",\n        \"pool_heartbeat_interval_seconds\": 120,\n        \"pool_release_lease\": True,\n        \"compute_xcom_key\": \"return_value\",\n        \"facts_source\": \"emr\"\n    }\n    run_jobs_silver_raw_sample_z86sm_to_output_261216_3f92 = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='run_jobs_silver_raw_sample_z86sm_to_output_261216_3f92',\n        python_callable=submit_job_to_emr_cluster,\n        params=_submit_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import safety_release_emr_compute_pool\n\n    _release_params = {\n        \"compute_task_id\": \"create_compute\",\n        \"ingestion_group_id\": None,\n        \"flow_id\": 21\n    }\n    delete_compute = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='delete_compute',\n        python_callable=safety_release_emr_compute_pool,\n        params=_release_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n        trigger_rule='all_done',\n    )\n\n\n    from airflow.operators.python import PythonOperator\n    end_flow_task = PythonOperator(\n        task_id='end_flow_task',\n        pre_execute=common_task.pre_execute_callback,\n        python_callable=common_task.end_dag_task,\n        on_success_callback=common_task.flow_success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    start_flow_task >> create_compute\n    create_compute >> run_jobs_sample_z86sm_35\n    run_jobs_sample_z86sm_35 >> run_jobs_silver_raw_sample_z86sm_to_output_261216_3f92\n    create_compute >> run_jobs_silver_raw_sample_z86sm_to_output_261216_3f92\n    run_jobs_silver_raw_sample_z86sm_to_output_261216_3f92 >> delete_compute\n    create_compute >> delete_compute\n    delete_compute >> end_flow_task\n",
-          "dag_flow_json_hash": "1ce205442e719a2ffecdebdbfb959ae395915a5022a38aab3ce2008af66f04cd",
-          "dag_generated_at": "2026-12-16 08:18:39.135513+00:00",
+          "dag_code": "\nfrom airflow import DAG\nfrom datetime import datetime, timedelta\nfrom airflow_plugins.dag_task_definitions.common_task import CommonTask\nfrom airflow_plugins.dag_task_definitions.lineage_task import LineageTask\nimport airflow_plugins.dag_task_definitions.feed_control_callbacks as feed_control_callbacks\n\ncommon_task = CommonTask(dag_id='ingestion_s1_35_21', dag_params={})\nlineage_task = LineageTask(dag_id='ingestion_s1_35_21', dag_params={})\n\ndefault_args = {\n    'owner': 'bh',\n    'start_date': datetime.now() - timedelta(days=1),\n    'retries': 0\n}\n\nwith DAG(\n    dag_id='ingestion_s1_35_21',\n    default_args=default_args,\n    schedule=None,\n    catchup=False,\n    tags=['12346', 'dev'],\n    params={\n    \"customer_root_base\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an\",\n    \"pipelines_base_path\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines\",\n    \"runtime_params_base_path\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/runtime_params\",\n    \"engine_version\": \"3.4.1\",\n    \"driver_jars\": \"postgresql-42.7.12.jar,iceberg-spark-runtime-3.5_2.12-1.11.0.jar,iceberg-aws-bundle-1.11.0.jar,iceberg-aws-1.11.0.jar,hadoop-aws-3.4.3.jar,spark-excel_2.12-3.5.1_0.20.4.jar\",\n    \"bh_environment_name\": \"AWS Development\",\n    \"bh_environment_id\": 1001,\n    \"bh_kc_secret_url\": \"/bh/app/testk3s/aws/keycloak/1001/v3/secrets\",\n    \"region\": \"us-east-1\",\n    \"aws_region\": \"us-east-1\",\n    \"cloud_type\": \"aws\",\n    \"cloud_provider\": \"aws\"\n}\n) as dag:\n\n\n    from airflow.operators.python import PythonOperator\n    start_flow_task = PythonOperator(\n        task_id='start_flow_task',\n        python_callable=common_task.start_dag_task,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n        params = {\n            'flow_id': 21,\n            'flow_name': 'ingestion_s1_35',\n            'flow_key': 'ingestion_s1_35',\n            'bh_project_id': 3,\n            'project_name': 'NEW_PROJECT',\n            'flow_tags': [{'key': 'drn', 'value': '12346'}, {'key': 'environment', 'value': 'dev'}],\n            'flow_type': 'DATA_PIPELINE',\n            'tenant_id': 1,\n            'flow_status': 'In Progress',\n        }\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import acquire_emr_compute_pool\n\n    _acquire_params = {\n        \"compute_config_id\": 1,\n        \"airflow_connection_id\": \"aws_default\",\n        \"ingestion_group_id\": 35,\n        \"flow_id\": 21,\n        \"pool_namespace\": \"default\"\n    }\n    create_compute = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='create_compute',\n        python_callable=acquire_emr_compute_pool,\n        params=_acquire_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import submit_job_to_emr_cluster\n\n    _submit_params = {\n        \"compute_task_id\": \"create_compute\",\n        \"step_config\": {\n            \"name\": \"{{ dag.dag_id }}_run_jobs_sample_z86sm_35_{{ ts_nodash }}\",\n            \"job_type\": \"pyspark\",\n            \"python_file\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py\",\n            \"main_python_file\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py\",\n            \"parameters\": [\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/bh_project_id=3/pipeline/pipeline_id=46/sample_z86sm_35.json\",\n                \"aws\",\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/schemas\"\n            ],\n            \"args\": [\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/bh_project_id=3/pipeline/pipeline_id=46/sample_z86sm_35.json\",\n                \"aws\",\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/schemas\"\n            ],\n            \"action_on_failure\": \"CONTINUE\"\n        },\n        \"pool_enabled\": True,\n        \"airflow_connection_id\": \"aws_default\",\n        \"ingestion_group_id\": 35,\n        \"flow_id\": 21,\n        \"pipeline_id\": 46,\n        \"pipeline_name\": \"sample_z86sm_35\",\n        \"pipeline_key\": \"sample_z86sm_35\",\n        \"pool_heartbeat_interval_seconds\": 120,\n        \"pool_release_lease\": False,\n        \"compute_xcom_key\": \"return_value\",\n        \"facts_source\": \"emr\"\n    }\n    run_jobs_sample_z86sm_35 = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='run_jobs_sample_z86sm_35',\n        python_callable=submit_job_to_emr_cluster,\n        params=_submit_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import submit_job_to_emr_cluster\n\n    _submit_params = {\n        \"compute_task_id\": \"create_compute\",\n        \"step_config\": {\n            \"name\": \"{{ dag.dag_id }}_run_jobs_silver_raw_sample_z86sm_to_output_261216_3f92_{{ ts_nodash }}\",\n            \"job_type\": \"pyspark\",\n            \"python_file\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py\",\n            \"main_python_file\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py\",\n            \"parameters\": [\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/bh_project_id=3/pipeline/pipeline_id=47/silver_raw_sample_z86sm_to_output_261216_3f92.json\",\n                \"aws\",\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/schemas\"\n            ],\n            \"args\": [\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/bh_project_id=3/pipeline/pipeline_id=47/silver_raw_sample_z86sm_to_output_261216_3f92.json\",\n                \"aws\",\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/schemas\"\n            ],\n            \"action_on_failure\": \"CONTINUE\"\n        },\n        \"pool_enabled\": True,\n        \"airflow_connection_id\": \"aws_default\",\n        \"ingestion_group_id\": 35,\n        \"flow_id\": 21,\n        \"pipeline_id\": 47,\n        \"pipeline_name\": \"silver_raw_sample_z86sm_to_output_261216_3f92\",\n        \"pipeline_key\": \"silver_raw_sample_z86sm_to_output_261216_3f92\",\n        \"pool_heartbeat_interval_seconds\": 120,\n        \"pool_release_lease\": True,\n        \"compute_xcom_key\": \"return_value\",\n        \"facts_source\": \"emr\"\n    }\n    run_jobs_silver_raw_sample_z86sm_to_output_261216_3f92 = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='run_jobs_silver_raw_sample_z86sm_to_output_261216_3f92',\n        python_callable=submit_job_to_emr_cluster,\n        params=_submit_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import safety_release_emr_compute_pool\n\n    _release_params = {\n        \"compute_task_id\": \"create_compute\",\n        \"ingestion_group_id\": 35,\n        \"flow_id\": 21\n    }\n    delete_compute = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='delete_compute',\n        python_callable=safety_release_emr_compute_pool,\n        params=_release_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n        trigger_rule='all_done',\n    )\n\n\n    from airflow.operators.python import PythonOperator\n    end_flow_task = PythonOperator(\n        task_id='end_flow_task',\n        pre_execute=common_task.pre_execute_callback,\n        python_callable=common_task.end_dag_task,\n        on_success_callback=common_task.flow_success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    start_flow_task >> create_compute\n    create_compute >> run_jobs_sample_z86sm_35\n    run_jobs_sample_z86sm_35 >> run_jobs_silver_raw_sample_z86sm_to_output_261216_3f92\n    create_compute >> run_jobs_silver_raw_sample_z86sm_to_output_261216_3f92\n    run_jobs_silver_raw_sample_z86sm_to_output_261216_3f92 >> delete_compute\n    create_compute >> delete_compute\n    delete_compute >> end_flow_task\n",
+          "dag_flow_json_hash": "0317d03b0b54e1e3fa0a52e0455159d5e73350ec5a44f8d243aba037948e8704",
+          "dag_generated_at": "2026-12-16 08:18:53.610417+00:00",
           "dag_generation_error": null,
           "tenant_id": 1,
           "is_deleted": false,
@@ -431,7 +453,7 @@
           "flow_version_id": null,
           "schema_id": null,
           "cron_expression": null,
-          "last_deployed_at": null,
+          "last_deployed_at": "2026-12-16 08:18:49.324406+00:00",
           "tenant_id": 1,
           "is_deleted": false,
           "deleted_by": null
