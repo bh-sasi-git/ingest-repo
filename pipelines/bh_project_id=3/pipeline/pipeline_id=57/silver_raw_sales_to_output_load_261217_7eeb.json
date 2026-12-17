@@ -1,0 +1,474 @@
+{
+  "created_at": "2026-12-17T10:32:20.548633Z",
+  "updated_at": "2026-12-17T10:40:01.481514Z",
+  "created_by": "sasikumar@bighammer.ai",
+  "updated_by": "sasikumar@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 57,
+  "pipeline_name": "silver_raw_sales_to_output_load_261217_7eeb",
+  "pipeline_key": "silver_raw_sales_to_output_load_261217_7eeb",
+  "bh_project_id": 3,
+  "notes": "",
+  "tags": {
+    "data_domain_id": 2,
+    "source_count": 1,
+    "target_count": 1
+  },
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "NEW_PROJECT",
+  "bh_github_username": "bh-sasi-git",
+  "pipeline_json": {
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "name": "silver_raw_sales_to_output_load_261217_7eeb",
+    "description": "Requirement Pipeline",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "mode": "ENGINE",
+    "parameters": [],
+    "connections": {
+      "gluecatalog": {
+        "connection_config_id": 3,
+        "name": "gluecatalog",
+        "connection_config_name": "gluecatalog",
+        "connection_type": "AwsGlueCatalog",
+        "auth_type": "pod_role",
+        "aws_region": "us-east-1",
+        "catalog_name": "iceberg",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "database": "default"
+      }
+    },
+    "sources": {
+      "sales": {
+        "data_src_id": 115,
+        "name": "sales",
+        "source_type": "Iceberg",
+        "table_name": "sales",
+        "connection": {
+          "$ref": "#/connections/gluecatalog"
+        },
+        "fields": [
+          "id",
+          "name",
+          "age",
+          "city",
+          "address",
+          "state",
+          "zip",
+          "time",
+          "corrupt_record",
+          "batch_id",
+          "feed_name",
+          "ingest_ts",
+          "ingest_year",
+          "ingest_month",
+          "ingest_day",
+          "created_ts",
+          "updated_ts"
+        ],
+        "schema": [
+          {
+            "name": "id",
+            "type": "long",
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "age",
+            "type": "long",
+            "nullable": false
+          },
+          {
+            "name": "city",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "address",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "zip",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "time",
+            "type": "timestamp",
+            "nullable": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "biginteger",
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true
+          }
+        ],
+        "db_schema": "bronze"
+      }
+    },
+    "targets": {
+      "output": {
+        "data_src_id": 38,
+        "name": "output",
+        "target_type": "Iceberg",
+        "table_name": "output",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/gluecatalog"
+        },
+        "schema": "default",
+        "merge_keys": [
+          "id"
+        ],
+        "when_matched": "update",
+        "when_not_matched": "insert",
+        "process_deletes": false,
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete",
+          "soft_delete_value": null,
+          "soft_delete_column": null,
+          "explicit_delete_column": null,
+          "explicit_delete_values": null,
+          "infer_delete_scope_keys": [],
+          "explicit_delete_condition": null,
+          "allow_unscoped_infer_delete": false,
+          "infer_delete_scope_predicate": null
+        },
+        "fields": [
+          {
+            "name": "id",
+            "type": "Integer",
+            "nullable": true,
+            "is_pk": true
+          },
+          {
+            "name": "name",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "age",
+            "type": "Integer",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "address",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "dob",
+            "type": "Date",
+            "nullable": true,
+            "is_pk": false
+          }
+        ]
+      }
+    },
+    "transformations": [
+      {
+        "name": "sales",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/sales"
+        },
+        "rename_columns": {
+          "id": "id_src_1",
+          "name": "name_src_1",
+          "age": "age_src_1",
+          "city": "city_src_1",
+          "address": "address_src_1",
+          "state": "state_src_1",
+          "zip": "zip_src_1",
+          "time": "time_src_1",
+          "corrupt_record": "corrupt_record_src_1",
+          "batch_id": "batch_id_src_1",
+          "feed_name": "feed_name_src_1",
+          "ingest_ts": "ingest_ts_src_1",
+          "ingest_year": "ingest_year_src_1",
+          "ingest_month": "ingest_month_src_1",
+          "ingest_day": "ingest_day_src_1",
+          "created_ts": "created_ts_src_1",
+          "updated_ts": "updated_ts_src_1"
+        },
+        "schema": [
+          {
+            "name": "id",
+            "type": "long",
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "age",
+            "type": "long",
+            "nullable": false
+          },
+          {
+            "name": "city",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "address",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "zip",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "time",
+            "type": "timestamp",
+            "nullable": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "biginteger",
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true
+          }
+        ]
+      },
+      {
+        "name": "output",
+        "transformation": "Writer",
+        "dependent_on": [
+          "output_final"
+        ],
+        "target": {
+          "$ref": "#/targets/output"
+        },
+        "write_options": {
+          "mode": "merge"
+        },
+        "merge_config": {
+          "merge_keys": [
+            "id"
+          ]
+        }
+      },
+      {
+        "name": "output_final",
+        "transformation": "Expression",
+        "dependent_on": [
+          "OutputMapping"
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "id",
+          "name",
+          "age",
+          "address",
+          "dob"
+        ],
+        "derived_fields": [
+          {
+            "name": "dob",
+            "expression": "CAST(NULL AS DATE)"
+          }
+        ]
+      },
+      {
+        "name": "sales_MaxBatchExpr",
+        "transformation": "Expression",
+        "dependent_on": [
+          "sales"
+        ],
+        "derived_fields": [
+          {
+            "name": "max_batch_id",
+            "expression": "max(batch_id_src_1) OVER ()"
+          }
+        ]
+      },
+      {
+        "name": "sales_IngestFilter",
+        "transformation": "Filter",
+        "dependent_on": [
+          "sales_MaxBatchExpr"
+        ],
+        "condition": "batch_id_src_1 = max_batch_id AND (corrupt_record_src_1 IS NULL OR corrupt_record_src_1 = '')"
+      },
+      {
+        "name": "OutputMapping",
+        "transformation": "Expression",
+        "dependent_on": [
+          "sales_IngestFilter"
+        ],
+        "derived_fields": [
+          {
+            "name": "id",
+            "expression": "coalesce(CAST(id_src_1 AS Integer), 0)"
+          },
+          {
+            "name": "name",
+            "expression": "name_src_1"
+          },
+          {
+            "name": "age",
+            "expression": "CAST(age_src_1 AS Integer)"
+          },
+          {
+            "name": "address",
+            "expression": "address_src_1"
+          }
+        ],
+        "select_columns": [
+          "id",
+          "name",
+          "age",
+          "address"
+        ]
+      }
+    ],
+    "batch_control": {
+      "enabled": true,
+      "feed_name": "sales_ingestion1",
+      "business_date": "2026-12-17",
+      "stages": [
+        "silver_raw"
+      ],
+      "stage_to_transformations": {
+        "silver_raw": [
+          "sales",
+          "sales_MaxBatchExpr",
+          "sales_IngestFilter",
+          "OutputMapping",
+          "output_final",
+          "output"
+        ]
+      },
+      "require_input_acceptance": true,
+      "auto_accept_input_on_batch_init": true,
+      "seed_stage_rows": true,
+      "delivery_id": "sales_ingestion1_2026-12-17",
+      "storage": {
+        "namespace": {
+          "catalog": "main",
+          "schema": "control"
+        },
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        }
+      }
+    }
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "requirement",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_parameters": []
+}
