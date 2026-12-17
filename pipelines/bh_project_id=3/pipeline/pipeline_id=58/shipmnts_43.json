@@ -1,0 +1,331 @@
+{
+  "created_at": "2026-12-17T13:38:46.663408Z",
+  "updated_at": "2026-12-17T15:12:40.003658Z",
+  "created_by": "sasikumar@bighammer.ai",
+  "updated_by": "sasikumar@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 58,
+  "pipeline_name": "shipmnts_43",
+  "pipeline_key": "shipmnts_43",
+  "bh_project_id": 3,
+  "notes": null,
+  "tags": null,
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "NEW_PROJECT",
+  "bh_github_username": "bh-sasi-git",
+  "pipeline_json": {
+    "name": "shipmnts_43",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "parameters": [
+      {
+        "key": "batch_id",
+        "value": "0"
+      }
+    ],
+    "connections": {
+      "postgres": {
+        "name": "postgres",
+        "connection_type": "PostgreSQL",
+        "version": "2.0.0",
+        "auth_type": "password",
+        "ssl_mode": "disable",
+        "host": "4.227.38.66",
+        "database": "sample_db",
+        "schema": "public",
+        "username": "bh_demo_user",
+        "port": 5434,
+        "secret_name": "bh-postgres-postgres",
+        "connection_config_id": 4
+      },
+      "bronze_shipmnts_db_connection": {
+        "name": "bronze_shipmnts_db_connection",
+        "connection_type": "PostgreSQL",
+        "version": "2.0.0",
+        "auth_type": "password",
+        "ssl_mode": "disable",
+        "host": "4.227.38.66",
+        "database": "sample_db",
+        "schema": "public",
+        "username": "bh_demo_user",
+        "port": 5434,
+        "secret_name": "bh-postgres-postgres",
+        "connection_config_id": 4
+      }
+    },
+    "sources": {
+      "read_source_source": {
+        "name": "read_source_source",
+        "source_type": "Relational",
+        "table_name": "public.shipmnts",
+        "connection": {
+          "$ref": "#/connections/postgres"
+        },
+        "data_src_id": 118
+      }
+    },
+    "targets": {
+      "bronze_target_shipmnts": {
+        "name": "bronze_target_shipmnts",
+        "target_type": "Relational",
+        "table_name": "shipmnts",
+        "connection": {
+          "$ref": "#/connections/bronze_shipmnts_db_connection"
+        },
+        "load_mode": "append",
+        "schema": "public",
+        "data_src_id": 118
+      }
+    },
+    "transformations": [
+      {
+        "name": "read_source",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/read_source_source"
+        },
+        "read_options": {},
+        "sql_override": "SELECT * FROM public.shipmnts",
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata",
+        "transformation": "Expression",
+        "dependent_on": [
+          "read_source"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'test_database1'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "corrupt_record",
+            "expression": "cast(null as string)"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "schema_drift_guard",
+        "transformation": "SchemaDriftGuard",
+        "dependent_on": [
+          "add_lineage_metadata"
+        ],
+        "schema_version": "v1",
+        "rescued_column": "_rescued_data",
+        "raw_record_column": "_raw_record",
+        "detect_only": false,
+        "persist_quarantine_to_control": true,
+        "engine_type": "pyspark",
+        "version": "1.0.0",
+        "expected_schema": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "age",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "address",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "dob",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "batch_id",
+            "type": "long",
+            "nullable": true,
+            "is_required": false
+          }
+        ],
+        "ignore_columns": [
+          "_raw_record",
+          "_rescued_data",
+          "batch_id",
+          "corrupt_record",
+          "created_ts",
+          "dq_failed_rules",
+          "feed_name",
+          "file_date",
+          "ingest_day",
+          "ingest_month",
+          "ingest_ts",
+          "ingest_year",
+          "ingestion_ts",
+          "source_file_name",
+          "source_row_number",
+          "updated_ts"
+        ],
+        "dataset_id": "shipmnts",
+        "drift_policy": {
+          "new_column": "rescue",
+          "missing_required_column": "fail_batch",
+          "missing_optional_column": "accept",
+          "type_mismatch_required": "quarantine_record",
+          "type_mismatch_optional": "rescue"
+        }
+      },
+      {
+        "name": "bronze_write_shipmnts",
+        "transformation": "Writer",
+        "dependent_on": [
+          "schema_drift_guard"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_shipmnts"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      }
+    ],
+    "description": "DB Ingestion Medallion for shipmnts_43",
+    "batch_control": {
+      "enabled": true,
+      "feed_name": "test_database1",
+      "business_date": "2026-12-17",
+      "delivery_id": "shipmnts_2026-12-17",
+      "batch_id": 1,
+      "use_existing_batch_id": false,
+      "validate_existing_batch": true,
+      "require_input_acceptance": true,
+      "auto_accept_input_on_batch_init": true,
+      "input_registry_processed_on_stage": "bronze",
+      "seed_stage_rows": true,
+      "stages": [
+        "bronze"
+      ],
+      "storage": {
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        },
+        "namespace": {
+          "catalog": "main",
+          "schema": "control"
+        }
+      },
+      "stage_to_transformations": {
+        "bronze": [
+          "read_source",
+          "add_lineage_metadata",
+          "schema_drift_guard",
+          "bronze_write_shipmnts"
+        ]
+      },
+      "error_threshold_pct": 50.0
+    }
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "design",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_parameters": []
+}
