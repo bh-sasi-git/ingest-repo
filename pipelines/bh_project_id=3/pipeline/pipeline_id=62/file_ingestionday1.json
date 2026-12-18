@@ -1,0 +1,781 @@
+{
+  "created_at": "2026-12-18T07:50:56.962995Z",
+  "updated_at": "2026-12-18T07:53:13.742834Z",
+  "created_by": "sasikumar@bighammer.ai",
+  "updated_by": "sasikumar@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 62,
+  "pipeline_name": "file_ingestionday1",
+  "pipeline_key": "file_ingestionday1",
+  "bh_project_id": 3,
+  "notes": null,
+  "tags": null,
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "NEW_PROJECT",
+  "bh_github_username": "bh-sasi-git",
+  "pipeline_json": {
+    "name": "file_ingestionday1",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "parameters": [
+      {
+        "key": "batch_id",
+        "value": "0"
+      },
+      {
+        "key": "sales_day1",
+        "value": "file_ingestion/sales_day1.csv"
+      },
+      {
+        "key": "sales_k0r2g",
+        "value": "file_ingestion/sales.csv"
+      },
+      {
+        "key": "sales_output_target_import",
+        "value": "file_ingestion/setup/sales_output_target_import.json"
+      }
+    ],
+    "connections": {
+      "landing_sales_day1_file_connection_obj77": {
+        "name": "landing_sales_day1_file_connection_obj77",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-s3-awss3",
+        "connection_config_id": 1
+      },
+      "bronze_sales_day1_db_connection_obj77": {
+        "name": "bronze_sales_day1_db_connection_obj77",
+        "connection_type": "AwsGlueCatalog",
+        "auth_type": "pod_role",
+        "aws_region": "us-east-1",
+        "catalog_name": "iceberg",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "database": "default",
+        "glue_catalog_id": "378084046352",
+        "connection_config_id": 3
+      },
+      "landing_sales_k0r2g_file_connection_obj78": {
+        "name": "landing_sales_k0r2g_file_connection_obj78",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-s3-awss3"
+      },
+      "bronze_sales_k0r2g_db_connection_obj78": {
+        "name": "bronze_sales_k0r2g_db_connection_obj78",
+        "connection_type": "AwsGlueCatalog",
+        "auth_type": "pod_role",
+        "aws_region": "us-east-1",
+        "catalog_name": "iceberg",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "database": "default",
+        "glue_catalog_id": "378084046352"
+      },
+      "landing_sales_output_target_import_file_connection_obj79": {
+        "name": "landing_sales_output_target_import_file_connection_obj79",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-s3-awss3"
+      },
+      "bronze_sales_output_target_import_db_connection_obj79": {
+        "name": "bronze_sales_output_target_import_db_connection_obj79",
+        "connection_type": "AwsGlueCatalog",
+        "auth_type": "pod_role",
+        "aws_region": "us-east-1",
+        "catalog_name": "iceberg",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "database": "default",
+        "glue_catalog_id": "378084046352"
+      }
+    },
+    "sources": {
+      "landing_source_sales_day1_obj77": {
+        "name": "landing_source_sales_day1_obj77",
+        "source_type": "File",
+        "file_name": "${sales_day1}",
+        "connection": {
+          "$ref": "#/connections/landing_sales_day1_file_connection_obj77"
+        },
+        "data_src_id": 122
+      },
+      "landing_source_sales_k0r2g_obj78": {
+        "name": "landing_source_sales_k0r2g_obj78",
+        "source_type": "File",
+        "file_name": "${sales_k0r2g}",
+        "connection": {
+          "$ref": "#/connections/landing_sales_k0r2g_file_connection_obj78"
+        }
+      },
+      "landing_source_sales_output_target_import_obj79": {
+        "name": "landing_source_sales_output_target_import_obj79",
+        "source_type": "File",
+        "file_name": "${sales_output_target_import}",
+        "connection": {
+          "$ref": "#/connections/landing_sales_output_target_import_file_connection_obj79"
+        }
+      }
+    },
+    "targets": {
+      "bronze_target_sales_day1_obj77": {
+        "name": "bronze_target_sales_day1_obj77",
+        "target_type": "Iceberg",
+        "table_name": "sales_day1",
+        "connection": {
+          "$ref": "#/connections/bronze_sales_day1_db_connection_obj77"
+        },
+        "load_mode": "append",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "namespace": "default",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "data_src_id": 123
+      },
+      "bronze_target_sales_k0r2g_obj78": {
+        "name": "bronze_target_sales_k0r2g_obj78",
+        "target_type": "Iceberg",
+        "table_name": "sales_k0r2g",
+        "connection": {
+          "$ref": "#/connections/bronze_sales_k0r2g_db_connection_obj78"
+        },
+        "load_mode": "append",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "namespace": "default",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog"
+      },
+      "bronze_target_sales_output_target_import_obj79": {
+        "name": "bronze_target_sales_output_target_import_obj79",
+        "target_type": "Iceberg",
+        "table_name": "sales_output_target_import",
+        "connection": {
+          "$ref": "#/connections/bronze_sales_output_target_import_db_connection_obj79"
+        },
+        "load_mode": "append",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "namespace": "default",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog"
+      }
+    },
+    "transformations": [
+      {
+        "name": "landing_read_sales_day1_obj77",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/landing_source_sales_day1_obj77"
+        },
+        "file_type": "CSV",
+        "read_options": {
+          "fetch_size": 10000,
+          "sep": ",",
+          "encoding": "UTF-8",
+          "header": true,
+          "inferSchema": true,
+          "multiLine": false,
+          "mode": "PERMISSIVE",
+          "quote": "\"",
+          "escape": "\\",
+          "dateFormat": "yyyy-MM-dd",
+          "timestampFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS][XXX]",
+          "columnNameOfCorruptRecord": "corrupt_record",
+          "preferDate": true,
+          "enforceSchema": true,
+          "ignoreLeadingWhiteSpace": false,
+          "ignoreTrailingWhiteSpace": false,
+          "nullValue": "",
+          "nanValue": "NaN",
+          "positiveInf": "Inf",
+          "negativeInf": "-Inf",
+          "timestampNTZFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS]",
+          "maxColumns": 20480,
+          "maxCharsPerColumn": -1,
+          "samplingRatio": 1.0,
+          "emptyValue": "",
+          "locale": "en-US",
+          "lineSep": "\n",
+          "unescapedQuoteHandling": "STOP_AT_DELIMITER",
+          "filename_regex": "^sales_day[0-9]{1}[.]csv$"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata_obj77",
+        "transformation": "Expression",
+        "dependent_on": [
+          "landing_read_sales_day1_obj77"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'file_ingestionday1'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "corrupt_record",
+            "expression": "cast(null as string)"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "schema_drift_guard_obj77",
+        "transformation": "SchemaDriftGuard",
+        "dependent_on": [
+          "add_lineage_metadata_obj77"
+        ],
+        "schema_version": "v1",
+        "rescued_column": "_rescued_data",
+        "raw_record_column": "_raw_record",
+        "detect_only": false,
+        "persist_quarantine_to_control": true,
+        "version": "1.0.0",
+        "engine_type": "pyspark",
+        "expected_schema": [
+          {
+            "name": "id",
+            "type": "long",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "age",
+            "type": "long",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "city",
+            "type": "string",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "address",
+            "type": "string",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "zip",
+            "type": "string",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "time",
+            "type": "timestamp",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "batch_id",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          }
+        ],
+        "ignore_columns": [
+          "_raw_record",
+          "_rescued_data",
+          "batch_id",
+          "corrupt_record",
+          "created_ts",
+          "dq_failed_rules",
+          "feed_name",
+          "file_date",
+          "ingest_day",
+          "ingest_month",
+          "ingest_ts",
+          "ingest_year",
+          "ingestion_ts",
+          "source_file_name",
+          "source_row_number",
+          "updated_ts"
+        ],
+        "dataset_id": "sales_day1",
+        "drift_policy": {
+          "new_column": "rescue",
+          "missing_required_column": "fail_batch",
+          "missing_optional_column": "accept",
+          "type_mismatch_required": "quarantine_record",
+          "type_mismatch_optional": "rescue"
+        }
+      },
+      {
+        "name": "bronze_write_sales_day1_obj77",
+        "transformation": "Writer",
+        "dependent_on": [
+          "schema_drift_guard_obj77"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_sales_day1_obj77"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      },
+      {
+        "name": "landing_read_sales_k0r2g_obj78",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/landing_source_sales_k0r2g_obj78"
+        },
+        "file_type": "CSV",
+        "read_options": {
+          "inferSchema": true,
+          "sep": ",",
+          "encoding": "UTF-8",
+          "header": true,
+          "quote": "\"",
+          "escape": "\\",
+          "preferDate": true,
+          "enforceSchema": true,
+          "ignoreLeadingWhiteSpace": false,
+          "ignoreTrailingWhiteSpace": false,
+          "nullValue": "",
+          "nanValue": "NaN",
+          "positiveInf": "Inf",
+          "negativeInf": "-Inf",
+          "dateFormat": "yyyy-MM-dd",
+          "timestampFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS][XXX]",
+          "timestampNTZFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS]",
+          "maxColumns": 20480,
+          "maxCharsPerColumn": -1,
+          "mode": "PERMISSIVE",
+          "columnNameOfCorruptRecord": "corrupt_record",
+          "multiLine": false,
+          "samplingRatio": 1.0,
+          "emptyValue": "",
+          "locale": "en-US",
+          "lineSep": "\n",
+          "unescapedQuoteHandling": "STOP_AT_DELIMITER"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata_obj78",
+        "transformation": "Expression",
+        "dependent_on": [
+          "landing_read_sales_k0r2g_obj78"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'file_ingestionday1'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "corrupt_record",
+            "expression": "cast(null as string)"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "schema_drift_guard_obj78",
+        "transformation": "SchemaDriftGuard",
+        "dependent_on": [
+          "add_lineage_metadata_obj78"
+        ],
+        "schema_version": "v1",
+        "rescued_column": "_rescued_data",
+        "raw_record_column": "_raw_record",
+        "detect_only": false,
+        "persist_quarantine_to_control": true,
+        "version": "1.0.0",
+        "engine_type": "pyspark",
+        "dataset_id": "sales_k0r2g",
+        "drift_policy": {
+          "new_column": "rescue",
+          "missing_required_column": "fail_batch",
+          "missing_optional_column": "accept",
+          "type_mismatch_required": "quarantine_record",
+          "type_mismatch_optional": "rescue"
+        }
+      },
+      {
+        "name": "bronze_write_sales_k0r2g_obj78",
+        "transformation": "Writer",
+        "dependent_on": [
+          "schema_drift_guard_obj78"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_sales_k0r2g_obj78"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      },
+      {
+        "name": "landing_read_sales_output_target_import_obj79",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/landing_source_sales_output_target_import_obj79"
+        },
+        "file_type": "JSON",
+        "read_options": {
+          "fetch_size": 10000,
+          "encoding": "UTF-8",
+          "header": true,
+          "multiLine": false,
+          "mode": "PERMISSIVE",
+          "inferSchema": true,
+          "sep": ",",
+          "quote": "\"",
+          "escape": "\\",
+          "columnNameOfCorruptRecord": "corrupt_record",
+          "preferDate": true,
+          "enforceSchema": true,
+          "ignoreLeadingWhiteSpace": false,
+          "ignoreTrailingWhiteSpace": false,
+          "nullValue": "",
+          "nanValue": "NaN",
+          "positiveInf": "Inf",
+          "negativeInf": "-Inf",
+          "dateFormat": "yyyy-MM-dd",
+          "timestampFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS][XXX]",
+          "timestampNTZFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS]",
+          "maxColumns": 20480,
+          "maxCharsPerColumn": -1,
+          "samplingRatio": 1.0,
+          "emptyValue": "",
+          "locale": "en-US",
+          "lineSep": "\n",
+          "unescapedQuoteHandling": "STOP_AT_DELIMITER",
+          "filename_regex": "^sales_output_target_import[.]json$"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata_obj79",
+        "transformation": "Expression",
+        "dependent_on": [
+          "landing_read_sales_output_target_import_obj79"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'file_ingestionday1'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "corrupt_record",
+            "expression": "cast(null as string)"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "schema_drift_guard_obj79",
+        "transformation": "SchemaDriftGuard",
+        "dependent_on": [
+          "add_lineage_metadata_obj79"
+        ],
+        "schema_version": "v1",
+        "rescued_column": "_rescued_data",
+        "raw_record_column": "_raw_record",
+        "detect_only": false,
+        "persist_quarantine_to_control": true,
+        "version": "1.0.0",
+        "engine_type": "pyspark",
+        "dataset_id": "sales_output_target_import",
+        "drift_policy": {
+          "new_column": "rescue",
+          "missing_required_column": "fail_batch",
+          "missing_optional_column": "accept",
+          "type_mismatch_required": "quarantine_record",
+          "type_mismatch_optional": "rescue"
+        }
+      },
+      {
+        "name": "bronze_write_sales_output_target_import_obj79",
+        "transformation": "Writer",
+        "dependent_on": [
+          "schema_drift_guard_obj79"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_sales_output_target_import_obj79"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      }
+    ],
+    "description": "File Ingestion Medallion for sales_day1_obj77",
+    "batch_control": {
+      "enabled": true,
+      "feed_name": "file_ingestionday1",
+      "business_date": "2026-12-18",
+      "delivery_id": "file_ingestionday1_2026-12-18",
+      "batch_id": 1,
+      "use_existing_batch_id": false,
+      "validate_existing_batch": true,
+      "require_input_acceptance": true,
+      "auto_accept_input_on_batch_init": true,
+      "input_registry_processed_on_stage": "bronze",
+      "seed_stage_rows": true,
+      "stages": [
+        "bronze"
+      ],
+      "storage": {
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        },
+        "namespace": {
+          "catalog": "main",
+          "schema": "control"
+        }
+      },
+      "stage_to_transformations": {
+        "bronze": [
+          "landing_read_sales_day1_obj77",
+          "add_lineage_metadata_obj77",
+          "schema_drift_guard_obj77",
+          "bronze_write_sales_day1_obj77",
+          "landing_read_sales_k0r2g_obj78",
+          "add_lineage_metadata_obj78",
+          "schema_drift_guard_obj78",
+          "bronze_write_sales_k0r2g_obj78",
+          "landing_read_sales_output_target_import_obj79",
+          "add_lineage_metadata_obj79",
+          "schema_drift_guard_obj79",
+          "bronze_write_sales_output_target_import_obj79"
+        ]
+      },
+      "error_threshold_pct": 50.0,
+      "run_scope": "GROUP",
+      "atomic_commit_enabled": true,
+      "group_id": 44,
+      "expected_group_members": 3,
+      "group_run_id": "file_ingestionday1_20261218T075313Z"
+    }
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "design",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_parameters": [
+    {
+      "created_at": "2026-12-18T07:50:57.048629Z",
+      "updated_at": "2026-12-18T07:50:57.048629Z",
+      "created_by": "sasikumar@bighammer.ai",
+      "updated_by": "sasikumar@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 8,
+      "pipeline_id": 62,
+      "parameter_name": "batch_id",
+      "parameter_value": "0",
+      "parameter_type": "USER",
+      "tenant_id": 1
+    },
+    {
+      "created_at": "2026-12-18T07:50:57.056888Z",
+      "updated_at": "2026-12-18T07:50:57.056888Z",
+      "created_by": "sasikumar@bighammer.ai",
+      "updated_by": "sasikumar@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 9,
+      "pipeline_id": 62,
+      "parameter_name": "sales_day1",
+      "parameter_value": "file_ingestion/sales_day1.csv",
+      "parameter_type": "USER",
+      "tenant_id": 1
+    },
+    {
+      "created_at": "2026-12-18T07:50:57.062429Z",
+      "updated_at": "2026-12-18T07:50:57.062429Z",
+      "created_by": "sasikumar@bighammer.ai",
+      "updated_by": "sasikumar@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 10,
+      "pipeline_id": 62,
+      "parameter_name": "sales_k0r2g",
+      "parameter_value": "file_ingestion/sales.csv",
+      "parameter_type": "USER",
+      "tenant_id": 1
+    },
+    {
+      "created_at": "2026-12-18T07:50:57.067944Z",
+      "updated_at": "2026-12-18T07:50:57.067944Z",
+      "created_by": "sasikumar@bighammer.ai",
+      "updated_by": "sasikumar@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 11,
+      "pipeline_id": 62,
+      "parameter_name": "sales_output_target_import",
+      "parameter_value": "file_ingestion/setup/sales_output_target_import.json",
+      "parameter_type": "USER",
+      "tenant_id": 1
+    }
+  ]
+}
