@@ -199,54 +199,6 @@ with DAG(
     _submit_params = {
         "compute_task_id": "create_compute",
         "step_config": {
-            "name": "{{ dag.dag_id }}_run_pipelines_sales_day1_44_{{ ts_nodash }}",
-            "job_type": "pyspark",
-            "python_file": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py",
-            "main_python_file": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py",
-            "parameters": [
-                "s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/bh_project_id=3/pipeline/pipeline_id=60/sales_day1_44.json",
-                "aws",
-                "s3://bh-nprd-client-glue-378084046352-us-east-1-an/schemas"
-            ],
-            "args": [
-                "s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/bh_project_id=3/pipeline/pipeline_id=60/sales_day1_44.json",
-                "aws",
-                "s3://bh-nprd-client-glue-378084046352-us-east-1-an/schemas"
-            ],
-            "action_on_failure": "CONTINUE"
-        },
-        "pool_enabled": True,
-        "airflow_connection_id": "aws_default",
-        "ingestion_group_id": 44,
-        "flow_id": 26,
-        "pipeline_id": 60,
-        "pipeline_name": "sales_day1_44",
-        "pipeline_key": "sales_day1_44",
-        "pool_heartbeat_interval_seconds": 120,
-        "pool_release_lease": False,
-        "compute_xcom_key": "return_value",
-        "batch_id": "{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='batch_id') }}",
-        "batch_control": "{{ ti.xcom_pull(task_ids='validate_inbound_files', key='batch_control') }}",
-        "validate_inbound_task_id": "validate_inbound_files",
-        "feed_name": "file_ingestionday1",
-        "facts_source": "emr"
-    }
-    run_pipelines_sales_day1_44 = PythonOperator(
-        pre_execute=common_task.pre_execute_callback,
-        task_id='run_pipelines_sales_day1_44',
-        python_callable=submit_job_to_emr_cluster,
-        params=_submit_params,
-        on_success_callback=feed_control_callbacks.submit_job_success_callback,
-        on_failure_callback=feed_control_callbacks.submit_job_failure_callback,
-    )
-
-    from airflow.operators.python import PythonOperator
-    from airflow_plugins.compute_pool.emr import submit_job_to_emr_cluster
-    import airflow_plugins.dag_task_definitions.feed_control_callbacks as feed_control_callbacks
-
-    _submit_params = {
-        "compute_task_id": "create_compute",
-        "step_config": {
             "name": "{{ dag.dag_id }}_run_pipelines_silver_raw_sales_day1_to_output_261218_c27d_{{ ts_nodash }}",
             "job_type": "pyspark",
             "python_file": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py",
@@ -594,9 +546,7 @@ with DAG(
     start_flow_task >> validate_inbound_files
     validate_inbound_files >> create_compute
     create_compute >> run_pipelines_file_ingestionday1
-    run_pipelines_file_ingestionday1 >> run_pipelines_sales_day1_44
-    create_compute >> run_pipelines_sales_day1_44
-    run_pipelines_sales_day1_44 >> run_pipelines_silver_raw_sales_day1_to_output_261218_c27d
+    run_pipelines_file_ingestionday1 >> run_pipelines_silver_raw_sales_day1_to_output_261218_c27d
     create_compute >> run_pipelines_silver_raw_sales_day1_to_output_261218_c27d
     run_pipelines_silver_raw_sales_day1_to_output_261218_c27d >> archive_processed_files
     archive_processed_files >> delete_compute
