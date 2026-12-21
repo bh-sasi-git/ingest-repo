@@ -1,0 +1,576 @@
+{
+  "created_at": "2026-12-21T12:54:53.357575Z",
+  "updated_at": "2026-12-21T12:58:13.258852Z",
+  "created_by": "kiran@bighammer.ai",
+  "updated_by": "kiran@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 72,
+  "pipeline_name": "infer_soft_delete_inp_1",
+  "pipeline_key": "infer_soft_delete_inp_1",
+  "bh_project_id": 3,
+  "notes": null,
+  "tags": null,
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "NEW_PROJECT",
+  "bh_github_username": "bh-sasi-git",
+  "pipeline_json": {
+    "name": "infer_soft_delete_inp_1",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "parameters": [
+      {
+        "key": "batch_id",
+        "value": "0"
+      },
+      {
+        "key": "infer_soft_delete_day1",
+        "value": "file_ingestion/scenerio_07_to_12/infer_soft_delete_day1.csv"
+      },
+      {
+        "key": "infer_soft_delete_day1_932go",
+        "value": "file_ingestion/scenerio_07_to_12/infer_soft_delete_day1.csv"
+      }
+    ],
+    "connections": {
+      "landing_infer_soft_delete_day1_file_connection_obj90": {
+        "name": "landing_infer_soft_delete_day1_file_connection_obj90",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-s3-awss3"
+      },
+      "bronze_infer_soft_delete_day1_db_connection_obj90": {
+        "name": "bronze_infer_soft_delete_day1_db_connection_obj90",
+        "connection_type": "AwsGlueCatalog",
+        "auth_type": "pod_role",
+        "aws_region": "us-east-1",
+        "catalog_name": "iceberg",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "database": "default",
+        "glue_catalog_id": "378084046352"
+      },
+      "landing_infer_soft_delete_output_1_file_connection_obj93": {
+        "name": "landing_infer_soft_delete_output_1_file_connection_obj93",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-s3-awss3",
+        "connection_config_id": 1
+      },
+      "bronze_infer_soft_delete_output_1_db_connection_obj93": {
+        "name": "bronze_infer_soft_delete_output_1_db_connection_obj93",
+        "connection_type": "AwsGlueCatalog",
+        "auth_type": "pod_role",
+        "aws_region": "us-east-1",
+        "catalog_name": "iceberg",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "database": "default",
+        "glue_catalog_id": "378084046352",
+        "connection_config_id": 3
+      }
+    },
+    "sources": {
+      "landing_source_infer_soft_delete_day1_obj90": {
+        "name": "landing_source_infer_soft_delete_day1_obj90",
+        "source_type": "File",
+        "file_name": "${infer_soft_delete_day1}",
+        "connection": {
+          "$ref": "#/connections/landing_infer_soft_delete_day1_file_connection_obj90"
+        }
+      },
+      "landing_source_infer_soft_delete_output_1_obj93": {
+        "name": "landing_source_infer_soft_delete_output_1_obj93",
+        "source_type": "File",
+        "file_name": "${infer_soft_delete_day1_932go}",
+        "connection": {
+          "$ref": "#/connections/landing_infer_soft_delete_output_1_file_connection_obj93"
+        },
+        "data_src_id": 148
+      }
+    },
+    "targets": {
+      "bronze_target_infer_soft_delete_day1_obj90": {
+        "name": "bronze_target_infer_soft_delete_day1_obj90",
+        "target_type": "Iceberg",
+        "table_name": "infer_soft_delete_day1",
+        "connection": {
+          "$ref": "#/connections/bronze_infer_soft_delete_day1_db_connection_obj90"
+        },
+        "load_mode": "append",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "namespace": "default",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog"
+      },
+      "bronze_target_infer_soft_delete_output_1_obj93": {
+        "name": "bronze_target_infer_soft_delete_output_1_obj93",
+        "target_type": "Iceberg",
+        "table_name": "infer_soft_delete_output_1",
+        "connection": {
+          "$ref": "#/connections/bronze_infer_soft_delete_output_1_db_connection_obj93"
+        },
+        "load_mode": "merge",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "namespace": "default",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "merge_keys": [
+          "order_line_id"
+        ],
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete",
+          "infer_delete_scope_keys": []
+        },
+        "data_src_id": 149
+      }
+    },
+    "transformations": [
+      {
+        "name": "landing_read_infer_soft_delete_day1_obj90",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/landing_source_infer_soft_delete_day1_obj90"
+        },
+        "file_type": "CSV",
+        "read_options": {
+          "fetch_size": 10000,
+          "sep": ",",
+          "encoding": "UTF-8",
+          "header": true,
+          "inferSchema": true,
+          "multiLine": false,
+          "mode": "PERMISSIVE",
+          "quote": "\"",
+          "escape": "\\",
+          "preferDate": true,
+          "enforceSchema": true,
+          "ignoreLeadingWhiteSpace": false,
+          "ignoreTrailingWhiteSpace": false,
+          "nullValue": "",
+          "nanValue": "NaN",
+          "positiveInf": "Inf",
+          "negativeInf": "-Inf",
+          "dateFormat": "yyyy-MM-dd",
+          "timestampFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS][XXX]",
+          "timestampNTZFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS]",
+          "maxColumns": 20480,
+          "maxCharsPerColumn": -1,
+          "columnNameOfCorruptRecord": "corrupt_record",
+          "samplingRatio": 1.0,
+          "emptyValue": "",
+          "locale": "en-US",
+          "lineSep": "\n",
+          "unescapedQuoteHandling": "STOP_AT_DELIMITER"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata_obj90",
+        "transformation": "Expression",
+        "dependent_on": [
+          "landing_read_infer_soft_delete_day1_obj90"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'infer_soft_delete_inp_1'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "corrupt_record",
+            "expression": "cast(null as string)"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "schema_drift_guard_obj90",
+        "transformation": "SchemaDriftGuard",
+        "dependent_on": [
+          "add_lineage_metadata_obj90"
+        ],
+        "schema_version": "v1",
+        "rescued_column": "_rescued_data",
+        "raw_record_column": "_raw_record",
+        "detect_only": false,
+        "persist_quarantine_to_control": true,
+        "version": "1.0.0",
+        "engine_type": "pyspark",
+        "dataset_id": "infer_soft_delete_day1",
+        "drift_policy": {
+          "new_column": "rescue",
+          "missing_required_column": "fail_batch",
+          "missing_optional_column": "accept",
+          "type_mismatch_required": "quarantine_record",
+          "type_mismatch_optional": "rescue"
+        }
+      },
+      {
+        "name": "bronze_write_infer_soft_delete_day1_obj90",
+        "transformation": "Writer",
+        "dependent_on": [
+          "schema_drift_guard_obj90"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_infer_soft_delete_day1_obj90"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      },
+      {
+        "name": "landing_read_infer_soft_delete_output_1_obj93",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/landing_source_infer_soft_delete_output_1_obj93"
+        },
+        "file_type": "CSV",
+        "read_options": {
+          "fetch_size": 10000,
+          "sep": ",",
+          "encoding": "UTF-8",
+          "header": true,
+          "inferSchema": true,
+          "multiLine": false,
+          "mode": "PERMISSIVE",
+          "quote": "\"",
+          "escape": "\\",
+          "dateFormat": "yyyy-MM-dd",
+          "timestampFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS][XXX]",
+          "columnNameOfCorruptRecord": "corrupt_record",
+          "preferDate": true,
+          "enforceSchema": true,
+          "ignoreLeadingWhiteSpace": false,
+          "ignoreTrailingWhiteSpace": false,
+          "nullValue": "",
+          "nanValue": "NaN",
+          "positiveInf": "Inf",
+          "negativeInf": "-Inf",
+          "timestampNTZFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS]",
+          "maxColumns": 20480,
+          "maxCharsPerColumn": -1,
+          "samplingRatio": 1.0,
+          "emptyValue": "",
+          "locale": "en-US",
+          "lineSep": "\n",
+          "unescapedQuoteHandling": "STOP_AT_DELIMITER",
+          "filename_regex": "^infer_soft_delete_day[0-9]{1}[.]csv$"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata_obj93",
+        "transformation": "Expression",
+        "dependent_on": [
+          "landing_read_infer_soft_delete_output_1_obj93"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'infer_soft_delete_inp_1'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "corrupt_record",
+            "expression": "cast(null as string)"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "schema_drift_guard_obj93",
+        "transformation": "SchemaDriftGuard",
+        "dependent_on": [
+          "add_lineage_metadata_obj93"
+        ],
+        "schema_version": "v1",
+        "rescued_column": "_rescued_data",
+        "raw_record_column": "_raw_record",
+        "detect_only": false,
+        "persist_quarantine_to_control": true,
+        "version": "1.0.0",
+        "engine_type": "pyspark",
+        "expected_schema": [
+          {
+            "name": "order_line_id",
+            "type": "long",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "source_system",
+            "type": "string",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "nullable": false,
+            "is_required": true
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "batch_id",
+            "type": "long",
+            "nullable": true,
+            "is_required": false
+          }
+        ],
+        "ignore_columns": [
+          "_raw_record",
+          "_rescued_data",
+          "batch_id",
+          "corrupt_record",
+          "created_ts",
+          "dq_failed_rules",
+          "feed_name",
+          "file_date",
+          "ingest_day",
+          "ingest_month",
+          "ingest_ts",
+          "ingest_year",
+          "ingestion_ts",
+          "source_file_name",
+          "source_row_number",
+          "updated_ts"
+        ],
+        "dataset_id": "infer_soft_delete_output_1",
+        "drift_policy": {
+          "new_column": "rescue",
+          "missing_required_column": "fail_batch",
+          "missing_optional_column": "accept",
+          "type_mismatch_required": "quarantine_record",
+          "type_mismatch_optional": "rescue"
+        }
+      },
+      {
+        "name": "bronze_write_infer_soft_delete_output_1_obj93",
+        "transformation": "Writer",
+        "dependent_on": [
+          "schema_drift_guard_obj93"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_infer_soft_delete_output_1_obj93"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      }
+    ],
+    "description": "File Ingestion Medallion for infer_soft_delete_day1_obj90",
+    "batch_control": {
+      "enabled": true,
+      "feed_name": "infer_soft_delete_inp_1",
+      "business_date": "2026-12-21",
+      "delivery_id": "infer_soft_delete_inp_1_2026-12-21",
+      "batch_id": 1,
+      "use_existing_batch_id": false,
+      "validate_existing_batch": true,
+      "require_input_acceptance": true,
+      "auto_accept_input_on_batch_init": true,
+      "input_registry_processed_on_stage": "bronze",
+      "seed_stage_rows": true,
+      "stages": [
+        "bronze"
+      ],
+      "storage": {
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        },
+        "namespace": {
+          "catalog": "main",
+          "schema": "control"
+        }
+      },
+      "stage_to_transformations": {
+        "bronze": [
+          "landing_read_infer_soft_delete_day1_obj90",
+          "add_lineage_metadata_obj90",
+          "schema_drift_guard_obj90",
+          "bronze_write_infer_soft_delete_day1_obj90",
+          "landing_read_infer_soft_delete_output_1_obj93",
+          "add_lineage_metadata_obj93",
+          "schema_drift_guard_obj93",
+          "bronze_write_infer_soft_delete_output_1_obj93"
+        ]
+      },
+      "error_threshold_pct": 50.0,
+      "run_scope": "GROUP",
+      "atomic_commit_enabled": true,
+      "group_id": 55,
+      "expected_group_members": 2,
+      "group_run_id": "infer_soft_delete_inp_1_20261221T125813Z"
+    }
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "design",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "spark_plain_warnings": null,
+  "dependency_warnings": null,
+  "pipeline_parameters": [
+    {
+      "created_at": "2026-12-21T12:54:53.397177Z",
+      "updated_at": "2026-12-21T12:54:53.397177Z",
+      "created_by": "kiran@bighammer.ai",
+      "updated_by": "kiran@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 12,
+      "pipeline_id": 72,
+      "parameter_name": "batch_id",
+      "parameter_value": "0",
+      "parameter_type": "USER",
+      "tenant_id": 1
+    },
+    {
+      "created_at": "2026-12-21T12:54:53.405282Z",
+      "updated_at": "2026-12-21T12:54:53.405282Z",
+      "created_by": "kiran@bighammer.ai",
+      "updated_by": "kiran@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 13,
+      "pipeline_id": 72,
+      "parameter_name": "infer_soft_delete_day1",
+      "parameter_value": "file_ingestion/scenerio_07_to_12/infer_soft_delete_day1.csv",
+      "parameter_type": "USER",
+      "tenant_id": 1
+    },
+    {
+      "created_at": "2026-12-21T12:54:53.411671Z",
+      "updated_at": "2026-12-21T12:54:53.411671Z",
+      "created_by": "kiran@bighammer.ai",
+      "updated_by": "kiran@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 14,
+      "pipeline_id": 72,
+      "parameter_name": "infer_soft_delete_day1_932go",
+      "parameter_value": "file_ingestion/scenerio_07_to_12/infer_soft_delete_day1.csv",
+      "parameter_type": "USER",
+      "tenant_id": 1
+    }
+  ]
+}
