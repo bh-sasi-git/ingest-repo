@@ -1,0 +1,382 @@
+{
+  "created_at": "2026-12-21T16:40:57.325609Z",
+  "updated_at": "2026-12-21T16:40:57.906919Z",
+  "created_by": "sasikumar@bighammer.ai",
+  "updated_by": "sasikumar@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "flow_id": 36,
+  "flow_name": "merge_update_skip_new_v1_58",
+  "flow_key": "merge_update_skip_new_v1_58",
+  "recipient_email": {},
+  "notes": null,
+  "tags": null,
+  "status": "active",
+  "bh_project_name": "NEW_PROJECT",
+  "bh_project_id": 3,
+  "alert_settings": {
+    "on_job_start": false,
+    "on_job_failure": false,
+    "on_job_success": false,
+    "long_running": false
+  },
+  "_graph": {
+    "root": {
+      "model": "Flow",
+      "pk": 36
+    },
+    "nodes": [
+      {
+        "model": "Flow",
+        "pk": 36,
+        "data": {
+          "flow_id": 36,
+          "flow_name": "merge_update_skip_new_v1_58",
+          "flow_key": "merge_update_skip_new_v1_58",
+          "bh_project_id": 3,
+          "recipient_email": {},
+          "notes": null,
+          "tags": null,
+          "status": "active",
+          "alert_settings": {
+            "on_job_start": false,
+            "on_job_failure": false,
+            "on_job_success": false,
+            "long_running": false
+          },
+          "bh_bundle_id": null,
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowPipelineMapping",
+        "pk": 62,
+        "data": {
+          "flow_pipeline_mapping_id": 62,
+          "flow_id": 36,
+          "pipeline_id": 76,
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 605,
+        "data": {
+          "flow_parameter_id": 605,
+          "flow_id": 36,
+          "parameter_name": "runtime_params_base_path",
+          "parameter_value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/runtime_params",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 604,
+        "data": {
+          "flow_parameter_id": 604,
+          "flow_id": 36,
+          "parameter_name": "pipelines_base_path",
+          "parameter_value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 606,
+        "data": {
+          "flow_parameter_id": 606,
+          "flow_id": 36,
+          "parameter_name": "engine_version",
+          "parameter_value": "3.4.4",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 607,
+        "data": {
+          "flow_parameter_id": 607,
+          "flow_id": 36,
+          "parameter_name": "driver_jars",
+          "parameter_value": "postgresql-42.7.12.jar,iceberg-spark-runtime-3.5_2.12-1.11.0.jar,iceberg-aws-bundle-1.11.0.jar,iceberg-aws-1.11.0.jar,hadoop-aws-3.4.3.jar,spark-excel_2.12-3.5.1_0.20.4.jar",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowParameter",
+        "pk": 603,
+        "data": {
+          "flow_parameter_id": 603,
+          "flow_id": 36,
+          "parameter_name": "customer_root_base",
+          "parameter_value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an",
+          "parameter_type": "USER",
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowDefinition",
+        "pk": 36,
+        "data": {
+          "flow_definition_id": 36,
+          "flow_id": 36,
+          "flow_json": {
+            "flowJson": {
+              "$schema": "https://json-schema.org/draft-07/schema#",
+              "name": "merge_update_skip_new_v1_58",
+              "flow_name": "merge_update_skip_new_v1_58",
+              "flow_id": 36,
+              "flow_key": "merge_update_skip_new_v1_58",
+              "flow_type": "INGESTION",
+              "description": "SCN-4",
+              "version": "1.0.0",
+              "project_id": 3,
+              "project_name": "NEW_PROJECT",
+              "cron_expression": null,
+              "tenant_id": 1,
+              "flow_tags": [
+                {
+                  "key": "environment",
+                  "value": "dev"
+                }
+              ],
+              "parameters": [
+                {
+                  "key": "customer_root_base",
+                  "value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an"
+                },
+                {
+                  "key": "pipelines_base_path",
+                  "value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines"
+                },
+                {
+                  "key": "runtime_params_base_path",
+                  "value": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/runtime_params"
+                },
+                {
+                  "key": "engine_version",
+                  "value": "3.4.4"
+                },
+                {
+                  "key": "driver_jars",
+                  "value": "postgresql-42.7.12.jar,iceberg-spark-runtime-3.5_2.12-1.11.0.jar,iceberg-aws-bundle-1.11.0.jar,iceberg-aws-1.11.0.jar,hadoop-aws-3.4.3.jar,spark-excel_2.12-3.5.1_0.20.4.jar"
+                }
+              ],
+              "tasks": [
+                {
+                  "task_id": "validate_inbound_files",
+                  "type": "ValidateInboundFiles",
+                  "depends_on": [],
+                  "quarantine_prefix": "file_ingestion/rejected",
+                  "runtime_params_base_path": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/runtime_params",
+                  "use_valid_files_manifest": false,
+                  "sources": [
+                    {
+                      "source_name": "merge_update_skip_new_day1",
+                      "prefix": "file_ingestion",
+                      "filename_regex": "^merge_update_skip_new_day[0-9]{1}[.]csv$",
+                      "ignore_subfolders": true,
+                      "is_required": true,
+                      "min_bytes": 10,
+                      "min_files": 1
+                    }
+                  ],
+                  "fail_on_invalid": true,
+                  "feed_name": "merge_update_skip_new_v1",
+                  "secret_name": "bh-s3-awss3",
+                  "airflow_connection_id": "aws_default",
+                  "cloud_type": "aws",
+                  "bucket_name": "bh-k3s-poc-staging-378084046352",
+                  "source_prefix": "file_ingestion",
+                  "name": "Validate",
+                  "nodeId": "validate_validate_inbound_files"
+                },
+                {
+                  "task_id": "create_compute",
+                  "type": "CreateCompute",
+                  "depends_on": [
+                    "validate_inbound_files"
+                  ],
+                  "airflow_connection_id": "aws_default",
+                  "compute_type": "EMR",
+                  "cloud_type": "aws",
+                  "compute_config": {
+                    "emr_version": "emr-7.6.0",
+                    "custom_image_uri": null,
+                    "instance_type": "m5.xlarge",
+                    "master_instance_type": "m5.xlarge",
+                    "core_instance_type": "m5.xlarge",
+                    "worker_count": 1,
+                    "idle_timeout_seconds": 3600,
+                    "aws_logs_uri": "s3://bh-emr-logs-378084046352-us-east-1/emr/",
+                    "ec2_subnet_id": "subnet-0fc4a4d5915207901",
+                    "emr_master_security_group": "sg-08f81e37cb15b6b51",
+                    "emr_slave_security_group": "sg-0d877b34cb7626b32",
+                    "service_access_security_group": "sg-07180c5f4f0919b72",
+                    "job_flow_role": "bh-emr-ec2-runtime-role",
+                    "service_role": "bh-emr-service-role",
+                    "additional_master_security_groups": [],
+                    "additional_slave_security_groups": [],
+                    "ec2_key_name": null,
+                    "init_script_file_name": null,
+                    "applications": [
+                      "Spark"
+                    ],
+                    "aws_cloud_connection": null,
+                    "region": "us-east-1",
+                    "existing_cluster_id": null,
+                    "emr_deployment_type": "EMR_ON_EC2",
+                    "auto_scaling_role": null,
+                    "bh_tags": [],
+                    "pool_enabled": true,
+                    "pool_max_size": 2,
+                    "pool_max_concurrent_leases": 2,
+                    "pool_lease_ttl_minutes": 30,
+                    "pool_heartbeat_interval_seconds": 120,
+                    "pool_starting_timeout_minutes": 30,
+                    "pool_acquire_wait_seconds": 300,
+                    "additional_properties": null,
+                    "additional_config": null,
+                    "spark_custom_listener": {
+                      "enabled": false,
+                      "output_base": "",
+                      "openlineage_enabled": true,
+                      "adaptive_enabled": true,
+                      "analyze_on_cluster": true,
+                      "python_executable": "/databricks/python3/bin/python3",
+                      "init_script": "/Workspace/Shared/dev-utils/scripts/install-plan-listener.sh",
+                      "blob_secrets_scope": null
+                    },
+                    "compute_config_id": 1,
+                    "compute_config_name": "compute_new"
+                  },
+                  "cluster_name": "compute_new",
+                  "compute_config_id": 1,
+                  "output_variables": [
+                    {
+                      "id": "compute_id",
+                      "label": "Cluster / job identifier",
+                      "xcom_key": "return_value"
+                    }
+                  ],
+                  "name": "Create_Compute",
+                  "nodeId": "create_compute_create_compute"
+                },
+                {
+                  "task_id": "run_pipelines_merge_update_skip_new_day1_58",
+                  "type": "SubmitJob",
+                  "depends_on": [
+                    "create_compute"
+                  ],
+                  "bh_project_name": "NEW_PROJECT",
+                  "pipeline_key": "merge_update_skip_new_day1_58",
+                  "pipeline_name": "merge_update_skip_new_day1_58",
+                  "pipeline_id": 76,
+                  "compute_binding": {
+                    "source_task_id": "create_compute",
+                    "source_output_id": "compute_id"
+                  },
+                  "compute_type": "EMR",
+                  "cloud_type": "aws",
+                  "airflow_connection_id": "aws_default",
+                  "compute_config_id": 1,
+                  "valid_files": "{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='valid_files') }}",
+                  "batch_id": "{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='batch_id') }}",
+                  "name": "Submit_Job",
+                  "nodeId": "Submit_Job_run_pipelines_merge_update_skip_new_day1_58"
+                },
+                {
+                  "task_id": "archive_processed_files",
+                  "type": "ArchiveProcessedFiles",
+                  "depends_on": [
+                    "run_pipelines_merge_update_skip_new_day1_58"
+                  ],
+                  "allow_empty": true,
+                  "delete_source": true,
+                  "secret_name": "bh-s3-awss3",
+                  "airflow_connection_id": "aws_default",
+                  "files": "{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='valid_files') }}",
+                  "archive_prefix": "Archive/file_ingestion",
+                  "cloud_type": "aws",
+                  "bucket_name": "bh-k3s-poc-staging-378084046352",
+                  "name": "Archive",
+                  "nodeId": "archive_archive_processed_files"
+                },
+                {
+                  "task_id": "delete_compute",
+                  "type": "DeleteCompute",
+                  "depends_on": [
+                    "archive_processed_files"
+                  ],
+                  "airflow_connection_id": "aws_default",
+                  "compute_type": "EMR",
+                  "cloud_type": "aws",
+                  "compute_binding": {
+                    "source_task_id": "create_compute",
+                    "source_output_id": "compute_id"
+                  },
+                  "name": "Delete_Compute",
+                  "nodeId": "delete_compute_delete_compute"
+                }
+              ],
+              "bh_environment_id": 1001,
+              "customer_root_base": "s3://bh-nprd-client-glue-378084046352-us-east-1-an",
+              "pipelines_base_path": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines",
+              "runtime_params_base_path": "s3://bh-nprd-client-glue-378084046352-us-east-1-an/runtime_params",
+              "engine_version": "3.4.4",
+              "driver_jars": "postgresql-42.7.12.jar,iceberg-spark-runtime-3.5_2.12-1.11.0.jar,iceberg-aws-bundle-1.11.0.jar,iceberg-aws-1.11.0.jar,hadoop-aws-3.4.3.jar,spark-excel_2.12-3.5.1_0.20.4.jar",
+              "cloud_type": "aws",
+              "cloud_provider": "aws",
+              "region": "us-east-1",
+              "aws_region": "us-east-1"
+            }
+          },
+          "schema_id": null,
+          "dag_code": "\nfrom airflow import DAG\nfrom datetime import datetime, timedelta\nfrom airflow_plugins.dag_task_definitions.common_task import CommonTask\nfrom airflow_plugins.dag_task_definitions.lineage_task import LineageTask\nimport airflow_plugins.dag_task_definitions.feed_control_callbacks as feed_control_callbacks\n\ncommon_task = CommonTask(dag_id='merge_update_skip_new_v1_58_36', dag_params={})\nlineage_task = LineageTask(dag_id='merge_update_skip_new_v1_58_36', dag_params={})\n\ndefault_args = {\n    'owner': 'bh',\n    'start_date': datetime.now() - timedelta(days=1),\n    'retries': 0\n}\n\nwith DAG(\n    dag_id='merge_update_skip_new_v1_58_36',\n    default_args=default_args,\n    schedule=None,\n    catchup=False,\n    tags=['dev'],\n    params={\n    \"customer_root_base\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an\",\n    \"pipelines_base_path\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines\",\n    \"runtime_params_base_path\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/runtime_params\",\n    \"engine_version\": \"3.4.4\",\n    \"driver_jars\": \"postgresql-42.7.12.jar,iceberg-spark-runtime-3.5_2.12-1.11.0.jar,iceberg-aws-bundle-1.11.0.jar,iceberg-aws-1.11.0.jar,hadoop-aws-3.4.3.jar,spark-excel_2.12-3.5.1_0.20.4.jar\",\n    \"bh_environment_name\": \"AWS Development\",\n    \"bh_environment_id\": 1001,\n    \"bh_kc_secret_url\": \"/bh/app/testk3s/aws/keycloak/1001/v4/secrets\",\n    \"region\": \"us-east-1\",\n    \"aws_region\": \"us-east-1\",\n    \"cloud_type\": \"aws\",\n    \"cloud_provider\": \"aws\"\n}\n) as dag:\n\n\n    from airflow.operators.python import PythonOperator\n    start_flow_task = PythonOperator(\n        task_id='start_flow_task',\n        python_callable=common_task.start_dag_task,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n        params = {\n            'flow_id': 36,\n            'flow_name': 'merge_update_skip_new_v1_58',\n            'flow_key': 'merge_update_skip_new_v1_58',\n            'bh_project_id': 3,\n            'project_name': 'NEW_PROJECT',\n            'flow_tags': [{'key': 'environment', 'value': 'dev'}],\n            'flow_type': 'DATA_PIPELINE',\n            'tenant_id': 1,\n            'flow_status': 'In Progress',\n        }\n    )\n\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.feed_control.sla.inbound.validate_task import (\n        validate_inbound_files,\n    )\n    import airflow_plugins.dag_task_definitions.feed_control_callbacks as feed_control_callbacks\n\n    _validate_params = {\n        \"bucket_name\": \"bh-k3s-poc-staging-378084046352\",\n        \"source_prefix\": \"file_ingestion\",\n        \"cloud_type\": \"aws\",\n        \"airflow_connection_id\": \"aws_default\",\n        \"secret_name\": \"bh-s3-awss3\",\n        \"filename_regex\": None,\n        \"min_bytes\": 1,\n        \"max_bytes\": None,\n        \"min_files\": 1,\n        \"max_files\": None,\n        \"quarantine_prefix\": \"file_ingestion/rejected\",\n        \"fail_on_invalid\": True,\n        \"use_valid_files_manifest\": False,\n        \"runtime_params_base_path\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/runtime_params\",\n        \"sources\": [\n            {\n                \"source_name\": \"merge_update_skip_new_day1\",\n                \"prefix\": \"file_ingestion\",\n                \"filename_regex\": \"^merge_update_skip_new_day[0-9]{1}[.]csv$\",\n                \"ignore_subfolders\": True,\n                \"is_required\": True,\n                \"min_bytes\": 10,\n                \"min_files\": 1\n            }\n        ],\n        \"allow_control_table_failure\": False,\n        \"require_batch_id\": None,\n        \"require_feed_control_policy\": True,\n        \"control_catalog\": \"main\",\n        \"control_schema\": \"control\",\n        \"feed_name\": \"merge_update_skip_new_v1\",\n        \"feed_id\": \"merge_update_skip_new_v1\"\n    }\n    validate_inbound_files = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='validate_inbound_files',\n        python_callable=validate_inbound_files,\n        params=_validate_params,\n        on_success_callback=feed_control_callbacks.validate_inbound_success_callback,\n        on_failure_callback=feed_control_callbacks.validate_inbound_failure_callback,\n    )\n\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import acquire_emr_compute_pool\n\n    _acquire_params = {\n        \"compute_config_id\": 1,\n        \"airflow_connection_id\": \"aws_default\",\n        \"ingestion_group_id\": 58,\n        \"flow_id\": 36,\n        \"pool_namespace\": \"default\"\n    }\n    create_compute = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='create_compute',\n        python_callable=acquire_emr_compute_pool,\n        params=_acquire_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import submit_job_to_emr_cluster\n    import airflow_plugins.dag_task_definitions.feed_control_callbacks as feed_control_callbacks\n\n    _submit_params = {\n        \"compute_task_id\": \"create_compute\",\n        \"step_config\": {\n            \"name\": \"{{ dag.dag_id }}_run_pipelines_merge_update_skip_new_day1_58_{{ ts_nodash }}\",\n            \"job_type\": \"pyspark\",\n            \"python_file\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py\",\n            \"main_python_file\": \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/main.py\",\n            \"parameters\": [\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/bh_project_id=3/pipeline/pipeline_id=76/merge_update_skip_new_day1_58.json\",\n                \"aws\",\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/schemas\"\n            ],\n            \"args\": [\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/pipelines/bh_project_id=3/pipeline/pipeline_id=76/merge_update_skip_new_day1_58.json\",\n                \"aws\",\n                \"s3://bh-nprd-client-glue-378084046352-us-east-1-an/schemas\"\n            ],\n            \"action_on_failure\": \"CONTINUE\"\n        },\n        \"pool_enabled\": True,\n        \"airflow_connection_id\": \"aws_default\",\n        \"ingestion_group_id\": 58,\n        \"flow_id\": 36,\n        \"pipeline_id\": 76,\n        \"pipeline_name\": \"merge_update_skip_new_day1_58\",\n        \"pipeline_key\": \"merge_update_skip_new_day1_58\",\n        \"pool_heartbeat_interval_seconds\": 120,\n        \"pool_release_lease\": True,\n        \"compute_xcom_key\": \"return_value\",\n        \"valid_files\": \"{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='valid_files') }}\",\n        \"batch_id\": \"{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='batch_id') }}\",\n        \"batch_control\": \"{{ ti.xcom_pull(task_ids='validate_inbound_files', key='batch_control') }}\",\n        \"validate_inbound_task_id\": \"validate_inbound_files\",\n        \"feed_name\": \"merge_update_skip_new_v1\",\n        \"facts_source\": \"emr\"\n    }\n    run_pipelines_merge_update_skip_new_day1_58 = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='run_pipelines_merge_update_skip_new_day1_58',\n        python_callable=submit_job_to_emr_cluster,\n        params=_submit_params,\n        on_success_callback=feed_control_callbacks.submit_job_success_callback,\n        on_failure_callback=feed_control_callbacks.submit_job_failure_callback,\n    )\n\n\n    from airflow.operators.python import PythonOperator\n    import os\n    from airflow.hooks.base import BaseHook\n    from cloud_factory import CloudFactory\n\n    def archive_processed_files(**context):\n        params = context.get(\"params\") or {}\n        bucket_name = params.get(\"bucket_name\")\n        archive_prefix = params.get(\"archive_prefix\")\n        cloud_type = (params.get(\"cloud_type\") or \"aws\").lower()\n        if not bucket_name:\n            raise ValueError(\"bucket_name is required for ArchiveProcessedFiles\")\n        if not archive_prefix:\n            raise ValueError(\"archive_prefix is required for ArchiveProcessedFiles\")\n        if cloud_type not in [\"aws\", \"gcp\", \"azure\", \"databricks\"]:\n            raise ValueError(f\"Unsupported cloud_type '{cloud_type}' for ArchiveProcessedFiles\")\n\n        input_files = params.get(\"files\")\n        if isinstance(input_files, str) and \"{\" in input_files:\n            input_files = context[\"task\"].render_template(input_files, context)\n            if isinstance(input_files, str):\n                import ast\n                try:\n                    input_files = ast.literal_eval(input_files)\n                except (ValueError, SyntaxError):\n                    logger.warning(\"Rendered input_files is not valid Python literal\", extra={\"rendered_input_files\": input_files})\n                    input_files = None\n        if input_files is None:\n            input_files = []\n        elif not isinstance(input_files, list):\n            input_files = [input_files] if input_files else []\n        source_prefix = (params.get(\"source_prefix\") or \"\").lstrip(\"/\")\n        airflow_connection_id = params.get(\"airflow_connection_id\", \"aws_default\")\n        delete_source = params.get(\"delete_source\", True)\n        allow_empty = params.get(\"allow_empty\", True)\n\n        factory_kwargs = {}\n        if cloud_type == \"aws\":\n            from airflow_plugins.compute_pool.emr import _resolve_aws_credentials\n            factory_kwargs.update(_resolve_aws_credentials(airflow_connection_id))\n        elif cloud_type == \"gcp\":\n            from airflow_plugins.compute_pool.gcp_credentials import (\n                DEFAULT_GCP_CONN_ID,\n                _resolve_gcp_credentials,\n            )\n            factory_kwargs.update(\n                _resolve_gcp_credentials(airflow_connection_id or DEFAULT_GCP_CONN_ID)\n            )\n        elif cloud_type == \"azure\":\n            from airflow_plugins.compute_pool.azure_credentials import (\n                DEFAULT_AZURE_CONN_ID,\n                _resolve_azure_storage_credentials,\n            )\n            factory_kwargs.update(\n                _resolve_azure_storage_credentials(\n                    airflow_connection_id or DEFAULT_AZURE_CONN_ID\n                )\n            )\n            if not factory_kwargs.get(\"connection_string\") and not factory_kwargs.get(\"account_url\"):\n                raise ValueError(\n                    \"Azure storage requires Airflow connection credentials or ambient \"\n                    \"AZURE_STORAGE_CONNECTION_STRING / AZURE_STORAGE_ACCOUNT_URL\"\n                )\n        elif cloud_type == \"databricks\":\n            import os as _os\n            extras = {}\n            workspace_url = \"\"\n            token = \"\"\n            try:\n                conn = BaseHook.get_connection(airflow_connection_id)\n                workspace_url = (conn.host or \"\").rstrip(\"/\")\n                token = conn.password or \"\"\n                extras = conn.extra_dejson or {}\n            except Exception:\n                pass\n            if not workspace_url or not token:\n                workspace_url = (\n                    (_os.environ.get(\"DATABRICKS_HOST\") or _os.environ.get(\"DATABRICKS_SERVER_HOSTNAME\") or \"\")\n                    .strip()\n                    .rstrip(\"/\")\n                )\n                if workspace_url and not workspace_url.startswith(\"http\"):\n                    workspace_url = f\"https://{workspace_url}\"\n                token = (_os.environ.get(\"DATABRICKS_TOKEN\") or \"\").strip()\n            if not workspace_url or not token:\n                raise ValueError(\n                    \"Databricks connection must have host and password (token), \"\n                    \"or set DATABRICKS_HOST/DATABRICKS_TOKEN for ArchiveProcessedFiles\"\n                )\n            factory_kwargs[\"databricks_workspace_url\"] = workspace_url\n            factory_kwargs[\"databricks_token\"] = token\n            storage_backend = extras.get(\"storage_backend\")\n            if storage_backend:\n                factory_kwargs[\"storage_backend\"] = storage_backend\n            account_url = extras.get(\"account_url\")\n            if account_url:\n                factory_kwargs[\"account_url\"] = account_url\n\n            storage_secret_name = (\n                params.get(\"secret_name\")\n                or extras.get(\"secret_name\")\n            )\n            if storage_secret_name:\n                factory_kwargs[\"storage_secret_name\"] = storage_secret_name\n                factory_kwargs[\"storage_backend\"] = \"azure_blob\"\n\n            secrets_scope_name = extras.get(\"secrets_scope_name\")\n            if secrets_scope_name:\n                factory_kwargs[\"secrets_scope_name\"] = secrets_scope_name\n\n            secrets_backend_type = extras.get(\"secrets_backend_type\") or \"databricks\"\n            if secrets_backend_type:\n                factory_kwargs[\"secrets_backend_type\"] = secrets_backend_type\n        else:\n            raise ValueError(f\"Unsupported cloud_type '{cloud_type}' for ArchiveProcessedFiles storage\")\n\n        factory = CloudFactory(cloud_type, **factory_kwargs)\n        storage = factory.get_storage(cloud_type)\n        ti = context[\"ti\"]\n        ds_nodash = context.get(\"ds_nodash\") or \"unknown_date\"\n\n        def _is_truthy_folder_flag(value):\n            return str(value).strip().lower() in {\"true\", \"1\", \"yes\"}\n\n        def _is_directory_like_object(obj):\n            key = str((obj or {}).get(\"key\") or \"\")\n            if not key or key.endswith(\"/\"):\n                return True\n            metadata = (obj or {}).get(\"metadata\") or {}\n            if isinstance(metadata, dict) and _is_truthy_folder_flag(metadata.get(\"hdi_isfolder\")):\n                return True\n            return False\n\n        def _extract_source_key(item):\n            if isinstance(item, str):\n                return item\n            if isinstance(item, dict):\n                return (\n                    item.get(\"key\")\n                    or item.get(\"source_key\")\n                    or item.get(\"object_key\")\n                    or item.get(\"path\")\n                )\n            return None\n\n        files_to_archive = []\n        if isinstance(input_files, list):\n            for item in input_files:\n                source_key = _extract_source_key(item)\n                if source_key:\n                    files_to_archive.append(source_key)\n\n        # Multi-sheet Excel files yield one input entry per sheet, all\n        # pointing at the same source key \u2014 dedupe or delete_source\n        # would fail archiving the same file twice.\n        files_to_archive = list(dict.fromkeys(files_to_archive))\n        files_were_provided = \"files\" in params\n\n        if not files_to_archive and (files_were_provided or not source_prefix):\n            if not allow_empty:\n                from bh_errors import BhErrors, BhKnownError\n                raise BhKnownError(\n                    code=BhErrors.BH_ARC_001,\n                    reason=\"NO_FILES_TO_ARCHIVE\",\n                    message=\"No files to archive\",\n                    details={\n                        \"bucket_name\": bucket_name,\n                        \"archive_prefix\": archive_prefix,\n                    },\n                )\n            summary = {\n                \"cloud_type\": cloud_type,\n                \"bucket_name\": bucket_name,\n                \"archive_prefix\": archive_prefix,\n                \"archived_count\": 0,\n                \"delete_source\": delete_source,\n                \"archived_files\": [],\n            }\n            ti.xcom_push(key=\"archived_files\", value=[])\n            ti.xcom_push(key=\"archive_summary\", value=summary)\n            return summary\n\n        if not files_to_archive:\n            objects_with_metadata = []\n            if hasattr(storage, \"list_objects_with_metadata\"):\n                objects_with_metadata = storage.list_objects_with_metadata(\n                    bucket_name=bucket_name,\n                    prefix=source_prefix,\n                ) or []\n\n            if objects_with_metadata:\n                files_to_archive = [\n                    str(obj.get(\"key\"))\n                    for obj in objects_with_metadata\n                    if not _is_directory_like_object(obj)\n                ]\n            else:\n                files_to_archive = storage.list_objects(bucket_name=bucket_name, prefix=source_prefix) or []\n                files_to_archive = [k for k in files_to_archive if k and not k.endswith(\"/\")]\n\n        if not files_to_archive and not allow_empty:\n            from bh_errors import BhErrors, BhKnownError\n            raise BhKnownError(\n                code=BhErrors.BH_ARC_001,\n                reason=\"NO_FILES_TO_ARCHIVE\",\n                message=\"No files to archive\",\n                details={\n                    \"bucket_name\": bucket_name,\n                    \"archive_prefix\": archive_prefix,\n                    \"source_prefix\": source_prefix,\n                },\n            )\n\n        archived_files = []\n        for source_key in files_to_archive:\n            base_name = os.path.basename(source_key)\n            dest_key = f\"{archive_prefix.strip('/')}/{ds_nodash}/{base_name}\"\n            if delete_source:\n                moved = storage.move_object(\n                    source_bucket_name=bucket_name,\n                    source_object_key=source_key,\n                    destination_bucket_name=bucket_name,\n                    destination_object_key=dest_key,\n                )\n                if not moved:\n                    raise RuntimeError(\n                        f\"Failed to move '{source_key}' to '{dest_key}' for cloud_type '{cloud_type}'\"\n                    )\n            else:\n                copied = storage.copy_object(\n                    source_bucket_name=bucket_name,\n                    source_object_key=source_key,\n                    destination_bucket_name=bucket_name,\n                    destination_object_key=dest_key,\n                )\n                if not copied:\n                    raise RuntimeError(\n                        f\"Failed to copy '{source_key}' to '{dest_key}' for cloud_type '{cloud_type}'\"\n                    )\n            archived_files.append({\"source_key\": source_key, \"archive_key\": dest_key})\n\n        summary = {\n            \"cloud_type\": cloud_type,\n            \"bucket_name\": bucket_name,\n            \"archive_prefix\": archive_prefix,\n            \"archived_count\": len(archived_files),\n            \"delete_source\": delete_source,\n            \"archived_files\": archived_files,\n        }\n        ti.xcom_push(key=\"archived_files\", value=archived_files)\n        ti.xcom_push(key=\"archive_summary\", value=summary)\n        return summary\n\n    _archive_params = {\n        \"bucket_name\": \"bh-k3s-poc-staging-378084046352\",\n        \"source_prefix\": \"\",\n        \"archive_prefix\": \"Archive/file_ingestion\",\n        \"cloud_type\": \"aws\",\n        \"airflow_connection_id\": \"aws_default\",\n        \"secret_name\": \"bh-s3-awss3\",\n        \"delete_source\": True,\n        \"allow_empty\": True,\n        \"files\": \"{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='valid_files') }}\"\n    }\n    archive_processed_files = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='archive_processed_files',\n        python_callable=archive_processed_files,\n        params=_archive_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n\n    from airflow.operators.python import PythonOperator\n    from airflow_plugins.compute_pool.emr import safety_release_emr_compute_pool\n\n    _release_params = {\n        \"compute_task_id\": \"create_compute\",\n        \"ingestion_group_id\": 58,\n        \"flow_id\": 36\n    }\n    delete_compute = PythonOperator(\n        pre_execute=common_task.pre_execute_callback,\n        task_id='delete_compute',\n        python_callable=safety_release_emr_compute_pool,\n        params=_release_params,\n        on_success_callback=common_task.success_callback,\n        on_failure_callback=common_task.failure_callback,\n        trigger_rule='all_done',\n    )\n\n\n    from airflow.operators.python import PythonOperator\n    end_flow_task = PythonOperator(\n        task_id='end_flow_task',\n        pre_execute=common_task.pre_execute_callback,\n        python_callable=common_task.end_dag_task,\n        on_success_callback=common_task.flow_success_callback,\n        on_failure_callback=common_task.failure_callback,\n    )\n\n    start_flow_task >> validate_inbound_files\n    validate_inbound_files >> create_compute\n    create_compute >> run_pipelines_merge_update_skip_new_day1_58\n    run_pipelines_merge_update_skip_new_day1_58 >> archive_processed_files\n    archive_processed_files >> delete_compute\n    create_compute >> delete_compute\n    delete_compute >> end_flow_task\n",
+          "dag_flow_json_hash": "b7266a8352b792268839798acf81dc5f232f3d8a243d29ef1fd2a14cf1f3211e",
+          "dag_generated_at": "2026-12-21 16:40:58.979388+00:00",
+          "dag_generation_error": null,
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowDeployment",
+        "pk": 36,
+        "data": {
+          "flow_deployment_id": 36,
+          "flow_id": 36,
+          "bh_env_id": 1001,
+          "bh_airflow_id": null,
+          "flow_version_id": null,
+          "schema_id": null,
+          "cron_expression": null,
+          "last_deployed_at": null,
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      }
+    ]
+  }
+}
