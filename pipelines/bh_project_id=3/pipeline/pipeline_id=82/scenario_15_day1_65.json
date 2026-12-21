@@ -76,7 +76,15 @@
         "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
         "merge_keys": [
           "order_line_id"
-        ]
+        ],
+        "when_matched": "update",
+        "when_not_matched": "insert",
+        "process_deletes": false,
+        "merge_config": {
+          "preserve_on_match_columns": [
+            "order_date"
+          ]
+        }
       }
     },
     "transformations": [
