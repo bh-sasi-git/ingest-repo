@@ -1,6 +1,6 @@
 {
   "created_at": "2026-12-21T19:49:58.491448Z",
-  "updated_at": "2026-12-21T19:50:31.880483Z",
+  "updated_at": "2026-12-21T19:55:50.874966Z",
   "created_by": "bhargavi@bighammer.ai",
   "updated_by": "bhargavi@bighammer.ai",
   "is_deleted": false,
@@ -40,7 +40,8 @@
         "connection_type": "S3",
         "bucket": "bh-k3s-poc-staging-378084046352",
         "file_path_prefix": "",
-        "secret_name": "bh-s3-awss3"
+        "secret_name": "bh-s3-awss3",
+        "connection_config_id": 3
       },
       "bronze_scenario_15_day1_db_connection_obj102": {
         "name": "bronze_scenario_15_day1_db_connection_obj102",
@@ -50,7 +51,8 @@
         "catalog_name": "iceberg",
         "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
         "database": "default",
-        "glue_catalog_id": "378084046352"
+        "glue_catalog_id": "378084046352",
+        "connection_config_id": 3
       },
       "landing_scn_15_output_file_connection_obj103": {
         "name": "landing_scn_15_output_file_connection_obj103",
@@ -79,7 +81,8 @@
         "file_name": "${scenario_15_day1}",
         "connection": {
           "$ref": "#/connections/landing_scenario_15_day1_file_connection_obj102"
-        }
+        },
+        "data_src_id": 176
       },
       "landing_source_scn_15_output_obj103": {
         "name": "landing_source_scn_15_output_obj103",
@@ -103,7 +106,8 @@
         "catalog_name": "iceberg",
         "catalog_type": "glue",
         "namespace": "default",
-        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog"
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "data_src_id": 176
       },
       "bronze_target_scn_15_output_obj103": {
         "name": "bronze_target_scn_15_output_obj103",
@@ -223,6 +227,80 @@
         "persist_quarantine_to_control": true,
         "version": "1.0.0",
         "engine_type": "pyspark",
+        "expected_schema": [
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "batch_id",
+            "type": "long",
+            "nullable": true,
+            "is_required": false
+          }
+        ],
+        "ignore_columns": [
+          "_raw_record",
+          "_rescued_data",
+          "batch_id",
+          "corrupt_record",
+          "created_ts",
+          "dq_failed_rules",
+          "feed_name",
+          "file_date",
+          "ingest_day",
+          "ingest_month",
+          "ingest_ts",
+          "ingest_year",
+          "ingestion_ts",
+          "source_file_name",
+          "source_row_number",
+          "updated_ts"
+        ],
         "dataset_id": "scenario_15_day1",
         "drift_policy": {
           "new_column": "rescue",
@@ -518,7 +596,7 @@
       "atomic_commit_enabled": true,
       "group_id": 64,
       "expected_group_members": 2,
-      "group_run_id": "scn_15_retain_order_date_v2_20261221T195031Z"
+      "group_run_id": "scn_15_retain_order_date_v2_20261221T195550Z"
     }
   },
   "draft_pipeline_json": null,
