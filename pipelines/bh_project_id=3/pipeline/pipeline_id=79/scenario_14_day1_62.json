@@ -80,7 +80,7 @@
         "delete_config": {
           "delete_type": "infer",
           "delete_action": "hard_delete",
-          "infer_delete_scope_keys": []
+          "infer_delete_scope_predicate": "source_system = 'SHOPIFY'"
         }
       }
     },
