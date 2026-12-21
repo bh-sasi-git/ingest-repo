@@ -82,7 +82,8 @@
           "delete_action": "hard_delete",
           "infer_delete_scope_keys": [
             "source_system"
-          ],
+          ]
+        },
         "catalog_name": "iceberg",
         "catalog_type": "glue",
         "namespace": "default",
