@@ -70,7 +70,19 @@
         "connection": {
           "$ref": "#/connections/bronze_scn_13_output_db_connection"
         },
-        "load_mode": "append",
+        "load_mode": "merge",
+        "merge_keys": [
+          "order_line_id"
+        ],
+        "when_matched": "update",
+        "when_not_matched": "insert",
+        "process_deletes": true,
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "hard_delete",
+          "infer_delete_scope_keys": [
+            "source_system"
+          ],
         "catalog_name": "iceberg",
         "catalog_type": "glue",
         "namespace": "default",
