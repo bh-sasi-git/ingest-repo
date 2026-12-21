@@ -82,7 +82,7 @@ with DAG(
             {
                 "source_name": "bhargs_day1",
                 "prefix": "file_ingestion/test",
-                "filename_regex": "^bhargs_day[0-9]{1}_v1[.]csv$",
+                "filename_regex": "^bhargs_day[0-9]{1}[.]csv$",
                 "ignore_subfolders": True,
                 "is_required": True,
                 "min_bytes": 10,
@@ -91,7 +91,7 @@ with DAG(
             {
                 "source_name": "bhargs_day2",
                 "prefix": "file_ingestion/test",
-                "filename_regex": "^bhargs_day[0-9]{1}_v2[.]csv$",
+                "filename_regex": "^bhargs_day[0-9]{1}[.]csv$",
                 "ignore_subfolders": True,
                 "is_required": True,
                 "min_bytes": 10,
