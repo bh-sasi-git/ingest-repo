@@ -1,6 +1,6 @@
 {
   "created_at": "2026-12-21T12:54:53.357575Z",
-  "updated_at": "2026-12-21T12:58:13.258852Z",
+  "updated_at": "2026-12-21T13:46:06.456024Z",
   "created_by": "kiran@bighammer.ai",
   "updated_by": "kiran@bighammer.ai",
   "is_deleted": false,
@@ -40,7 +40,8 @@
         "connection_type": "S3",
         "bucket": "bh-k3s-poc-staging-378084046352",
         "file_path_prefix": "",
-        "secret_name": "bh-s3-awss3"
+        "secret_name": "bh-s3-awss3",
+        "connection_config_id": 3
       },
       "bronze_infer_soft_delete_day1_db_connection_obj90": {
         "name": "bronze_infer_soft_delete_day1_db_connection_obj90",
@@ -50,7 +51,8 @@
         "catalog_name": "iceberg",
         "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
         "database": "default",
-        "glue_catalog_id": "378084046352"
+        "glue_catalog_id": "378084046352",
+        "connection_config_id": 3
       },
       "landing_infer_soft_delete_output_1_file_connection_obj93": {
         "name": "landing_infer_soft_delete_output_1_file_connection_obj93",
@@ -79,7 +81,8 @@
         "file_name": "${infer_soft_delete_day1}",
         "connection": {
           "$ref": "#/connections/landing_infer_soft_delete_day1_file_connection_obj90"
-        }
+        },
+        "data_src_id": 150
       },
       "landing_source_infer_soft_delete_output_1_obj93": {
         "name": "landing_source_infer_soft_delete_output_1_obj93",
@@ -103,7 +106,8 @@
         "catalog_name": "iceberg",
         "catalog_type": "glue",
         "namespace": "default",
-        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog"
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "data_src_id": 150
       },
       "bronze_target_infer_soft_delete_output_1_obj93": {
         "name": "bronze_target_infer_soft_delete_output_1_obj93",
@@ -227,6 +231,80 @@
         "persist_quarantine_to_control": true,
         "version": "1.0.0",
         "engine_type": "pyspark",
+        "expected_schema": [
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "batch_id",
+            "type": "long",
+            "nullable": true,
+            "is_required": false
+          }
+        ],
+        "ignore_columns": [
+          "_raw_record",
+          "_rescued_data",
+          "batch_id",
+          "corrupt_record",
+          "created_ts",
+          "dq_failed_rules",
+          "feed_name",
+          "file_date",
+          "ingest_day",
+          "ingest_month",
+          "ingest_ts",
+          "ingest_year",
+          "ingestion_ts",
+          "source_file_name",
+          "source_row_number",
+          "updated_ts"
+        ],
         "dataset_id": "infer_soft_delete_day1",
         "drift_policy": {
           "new_column": "rescue",
@@ -516,7 +594,7 @@
       "atomic_commit_enabled": true,
       "group_id": 55,
       "expected_group_members": 2,
-      "group_run_id": "infer_soft_delete_inp_1_20261221T125813Z"
+      "group_run_id": "infer_soft_delete_inp_1_20261221T134605Z"
     }
   },
   "draft_pipeline_json": null,
