@@ -1,0 +1,212 @@
+{
+  "created_at": "2026-12-22T18:28:46.053559Z",
+  "updated_at": "2026-12-22T18:28:46.053559Z",
+  "created_by": "bhargavi@bighammer.ai",
+  "updated_by": "bhargavi@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 89,
+  "pipeline_name": "safeharbor_Coverage (1)_71",
+  "pipeline_key": "safeharbor_coverage_1_71",
+  "bh_project_id": 3,
+  "notes": null,
+  "tags": null,
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "NEW_PROJECT",
+  "bh_github_username": "bh-sasi-git",
+  "pipeline_json": {
+    "name": "safeharbor_Coverage (1)_71",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "parameters": [
+      {
+        "key": "batch_id",
+        "value": "0"
+      },
+      {
+        "key": "safeharbor_Coverage (1)",
+        "value": "bhargavi/claims/MSSP/BCDA/safeharbor_Coverage (1).ndjson"
+      }
+    ],
+    "connections": {
+      "landing_mssp_bcda_coverage_file_connection": {
+        "name": "landing_mssp_bcda_coverage_file_connection",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-s3-awss3",
+        "connection_config_id": 3
+      },
+      "bronze_mssp_bcda_coverage_db_connection": {
+        "name": "bronze_mssp_bcda_coverage_db_connection",
+        "connection_type": "AwsGlueCatalog",
+        "auth_type": "pod_role",
+        "aws_region": "us-east-1",
+        "catalog_name": "iceberg",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "database": "default",
+        "glue_catalog_id": "378084046352",
+        "connection_config_id": 3
+      }
+    },
+    "sources": {
+      "landing_source_mssp_bcda_coverage": {
+        "name": "landing_source_mssp_bcda_coverage",
+        "source_type": "File",
+        "file_name": "${safeharbor_Coverage (1)}",
+        "connection": {
+          "$ref": "#/connections/landing_mssp_bcda_coverage_file_connection"
+        },
+        "data_src_id": 194
+      }
+    },
+    "targets": {
+      "bronze_target_mssp_bcda_coverage": {
+        "name": "bronze_target_mssp_bcda_coverage",
+        "target_type": "Iceberg",
+        "table_name": "mssp_bcda_coverage",
+        "connection": {
+          "$ref": "#/connections/bronze_mssp_bcda_coverage_db_connection"
+        },
+        "load_mode": "append",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "namespace": "default",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "data_src_id": 194
+      }
+    },
+    "transformations": [
+      {
+        "name": "landing_read_mssp_bcda_coverage",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/landing_source_mssp_bcda_coverage"
+        },
+        "file_type": "RAWTEXT",
+        "rename_columns": {
+          "value": "raw_record"
+        },
+        "schema": [
+          {
+            "name": "raw_record",
+            "type": "string",
+            "nullable": true
+          }
+        ],
+        "read_options": {
+          "filename_regex": "^safeharbor_Coverage.*.ndjson$"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata",
+        "transformation": "Expression",
+        "dependent_on": [
+          "landing_read_mssp_bcda_coverage"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'ndjson_test_3'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "bronze_write_mssp_bcda_coverage",
+        "transformation": "Writer",
+        "dependent_on": [
+          "add_lineage_metadata"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_mssp_bcda_coverage"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      }
+    ],
+    "description": "Raw Text Ingestion Medallion for safeharbor_Coverage (1)_71",
+    "batch_control": {
+      "enabled": true,
+      "feed_name": "ndjson_test_3",
+      "business_date": "2026-12-22",
+      "delivery_id": "mssp_bcda_coverage_2026-12-22",
+      "batch_id": 1,
+      "use_existing_batch_id": false,
+      "validate_existing_batch": true,
+      "require_input_acceptance": true,
+      "auto_accept_input_on_batch_init": true,
+      "input_registry_processed_on_stage": "bronze",
+      "seed_stage_rows": true,
+      "stages": [
+        "bronze"
+      ],
+      "storage": {
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        },
+        "namespace": {
+          "catalog": "main",
+          "schema": "control"
+        }
+      },
+      "stage_to_transformations": {
+        "bronze": [
+          "landing_read_mssp_bcda_coverage",
+          "add_lineage_metadata",
+          "bronze_write_mssp_bcda_coverage"
+        ]
+      },
+      "error_threshold_pct": 50.0
+    }
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "design",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "spark_plain_warnings": null,
+  "dependency_warnings": null,
+  "pipeline_parameters": []
+}
