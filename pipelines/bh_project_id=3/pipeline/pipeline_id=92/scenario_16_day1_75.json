@@ -78,6 +78,12 @@
         "merge_keys": [
           "order_line_id"
         ],
+        "merge_config": {
+          "merge_keys": ["order_line_id"],
+          "source_preparation": {
+            "filter": "status <> 'CANCELLED'"
+          }
+        },
         "when_matched": "update",
         "when_not_matched": "insert",
         "process_deletes": false,
