@@ -1,6 +1,6 @@
 {
   "created_at": "2026-12-22T14:21:40.968217Z",
-  "updated_at": "2026-12-22T15:55:11.844313Z",
+  "updated_at": "2026-12-22T16:02:58.352683Z",
   "created_by": "sasikumar@bighammer.ai",
   "updated_by": "sasikumar@bighammer.ai",
   "is_deleted": false,
@@ -31,16 +31,16 @@
       }
     ],
     "connections": {
-      "landing_scenarioday_file_connection": {
-        "name": "landing_scenarioday_file_connection",
+      "landing_scenario_11_output_file_connection": {
+        "name": "landing_scenario_11_output_file_connection",
         "connection_type": "S3",
         "bucket": "bh-k3s-poc-staging-378084046352",
         "file_path_prefix": "",
         "secret_name": "bh-s3-awss3",
         "connection_config_id": 1
       },
-      "bronze_scenarioday_db_connection": {
-        "name": "bronze_scenarioday_db_connection",
+      "bronze_scenario_11_output_db_connection": {
+        "name": "bronze_scenario_11_output_db_connection",
         "connection_type": "AwsGlueCatalog",
         "auth_type": "pod_role",
         "aws_region": "us-east-1",
@@ -52,23 +52,23 @@
       }
     },
     "sources": {
-      "landing_source_scenarioday": {
-        "name": "landing_source_scenarioday",
+      "landing_source_scenario_11_output": {
+        "name": "landing_source_scenario_11_output",
         "source_type": "File",
         "file_name": "${scenario_11_day1}",
         "connection": {
-          "$ref": "#/connections/landing_scenarioday_file_connection"
+          "$ref": "#/connections/landing_scenario_11_output_file_connection"
         },
         "data_src_id": 187
       }
     },
     "targets": {
-      "bronze_target_scenarioday": {
-        "name": "bronze_target_scenarioday",
+      "bronze_target_scenario_11_output": {
+        "name": "bronze_target_scenario_11_output",
         "target_type": "Iceberg",
         "table_name": "scenario_11_output",
         "connection": {
-          "$ref": "#/connections/bronze_scenarioday_db_connection"
+          "$ref": "#/connections/bronze_scenario_11_output_db_connection"
         },
         "load_mode": "merge",
         "catalog_name": "iceberg",
@@ -82,7 +82,7 @@
         "when_not_matched": "insert",
         "process_deletes": false,
         "scd_config": {
-          "scd_type": "scd_type_2",
+          "scd_type": "scd_type_1",
           "scd_columns": []
         },
         "data_src_id": 188
@@ -90,10 +90,10 @@
     },
     "transformations": [
       {
-        "name": "landing_read_scenarioday",
+        "name": "landing_read_scenario_11_output",
         "transformation": "Reader",
         "source": {
-          "$ref": "#/sources/landing_source_scenarioday"
+          "$ref": "#/sources/landing_source_scenario_11_output"
         },
         "file_type": "CSV",
         "read_options": {
@@ -133,7 +133,7 @@
         "name": "add_lineage_metadata",
         "transformation": "Expression",
         "dependent_on": [
-          "landing_read_scenarioday"
+          "landing_read_scenario_11_output"
         ],
         "derived_fields": [
           {
@@ -247,6 +247,18 @@
             "type": "integer",
             "nullable": true,
             "is_required": false
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "is_required": false
           }
         ],
         "ignore_columns": [
@@ -267,7 +279,7 @@
           "source_row_number",
           "updated_ts"
         ],
-        "dataset_id": "scenarioday",
+        "dataset_id": "scenario_11_output",
         "drift_policy": {
           "new_column": "rescue",
           "missing_required_column": "fail_batch",
@@ -277,13 +289,13 @@
         }
       },
       {
-        "name": "bronze_write_scenarioday",
+        "name": "bronze_write_scenario_11_output",
         "transformation": "Writer",
         "dependent_on": [
           "schema_drift_guard"
         ],
         "target": {
-          "$ref": "#/targets/bronze_target_scenarioday"
+          "$ref": "#/targets/bronze_target_scenario_11_output"
         },
         "write_options": {
           "partitionBy": [
@@ -300,7 +312,7 @@
       "enabled": true,
       "feed_name": "scd1_v1",
       "business_date": "2026-12-22",
-      "delivery_id": "scenarioday_2026-12-22",
+      "delivery_id": "scenario_11_output_2026-12-22",
       "batch_id": 1,
       "use_existing_batch_id": false,
       "validate_existing_batch": true,
@@ -323,10 +335,10 @@
       },
       "stage_to_transformations": {
         "bronze": [
-          "landing_read_scenarioday",
+          "landing_read_scenario_11_output",
           "add_lineage_metadata",
           "schema_drift_guard",
-          "bronze_write_scenarioday"
+          "bronze_write_scenario_11_output"
         ]
       },
       "error_threshold_pct": 50.0
