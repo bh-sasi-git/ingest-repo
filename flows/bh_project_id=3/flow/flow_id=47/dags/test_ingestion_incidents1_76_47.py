@@ -28,7 +28,7 @@ with DAG(
     "driver_jars": "postgresql-42.7.12.jar,iceberg-spark-runtime-3.5_2.12-1.11.0.jar,iceberg-aws-bundle-1.11.0.jar,iceberg-aws-1.11.0.jar,hadoop-aws-3.4.3.jar,spark-excel_2.12-3.5.1_0.20.4.jar",
     "bh_environment_name": "AWS Development",
     "bh_environment_id": 1001,
-    "bh_kc_secret_url": "/bh/app/testk3s/aws/keycloak/1001/v4/secrets",
+    "bh_kc_secret_url": "/bh/app/testk3s/aws/keycloak/1001/v5/secrets",
     "region": "us-east-1",
     "aws_region": "us-east-1",
     "cloud_type": "aws",
