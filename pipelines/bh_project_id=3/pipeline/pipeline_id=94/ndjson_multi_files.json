@@ -1,0 +1,536 @@
+{
+  "created_at": "2026-12-23T07:19:16.415773Z",
+  "updated_at": "2026-12-23T07:23:49.553030Z",
+  "created_by": "bhargavi@bighammer.ai",
+  "updated_by": "bhargavi@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 94,
+  "pipeline_name": "ndjson-multi-files",
+  "pipeline_key": "ndjson_multi_files",
+  "bh_project_id": 3,
+  "notes": null,
+  "tags": null,
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "NEW_PROJECT",
+  "bh_github_username": "bh-sasi-git",
+  "pipeline_json": {
+    "name": "ndjson-multi-files",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "parameters": [
+      {
+        "key": "batch_id",
+        "value": "0"
+      },
+      {
+        "key": "safeharbor_Coverage (1)",
+        "value": "bhargavi/claims/MSSP/BCDA/safeharbor_Coverage (1).ndjson"
+      },
+      {
+        "key": "safeharbor_ExplanationOfBenefit_100_rows",
+        "value": "bhargavi/claims/MSSP/BCDA/safeharbor_ExplanationOfBenefit_100_rows.ndjson"
+      },
+      {
+        "key": "safeharbor_Patient (1)",
+        "value": "bhargavi/claims/MSSP/BCDA/safeharbor_Patient (1).ndjson"
+      }
+    ],
+    "connections": {
+      "landing_safeharbor_coverage_1_file_connection_obj122": {
+        "name": "landing_safeharbor_coverage_1_file_connection_obj122",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-s3-awss3",
+        "connection_config_id": 3
+      },
+      "bronze_safeharbor_coverage_1_db_connection_obj122": {
+        "name": "bronze_safeharbor_coverage_1_db_connection_obj122",
+        "connection_type": "AwsGlueCatalog",
+        "auth_type": "pod_role",
+        "aws_region": "us-east-1",
+        "catalog_name": "iceberg",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "database": "default",
+        "glue_catalog_id": "378084046352",
+        "connection_config_id": 3
+      },
+      "landing_safeharbor_explanationofbenefit_100_rows_file_connection_obj118": {
+        "name": "landing_safeharbor_explanationofbenefit_100_rows_file_connection_obj118",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-s3-awss3",
+        "connection_config_id": 3
+      },
+      "bronze_safeharbor_explanationofbenefit_100_rows_db_connection_obj118": {
+        "name": "bronze_safeharbor_explanationofbenefit_100_rows_db_connection_obj118",
+        "connection_type": "AwsGlueCatalog",
+        "auth_type": "pod_role",
+        "aws_region": "us-east-1",
+        "catalog_name": "iceberg",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "database": "default",
+        "glue_catalog_id": "378084046352",
+        "connection_config_id": 3
+      },
+      "landing_patient_file_connection_obj115": {
+        "name": "landing_patient_file_connection_obj115",
+        "connection_type": "S3",
+        "bucket": "bh-k3s-poc-staging-378084046352",
+        "file_path_prefix": "",
+        "secret_name": "bh-s3-awss3",
+        "connection_config_id": 3
+      },
+      "bronze_patient_db_connection_obj115": {
+        "name": "bronze_patient_db_connection_obj115",
+        "connection_type": "AwsGlueCatalog",
+        "auth_type": "pod_role",
+        "aws_region": "us-east-1",
+        "catalog_name": "iceberg",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "database": "default",
+        "glue_catalog_id": "378084046352",
+        "connection_config_id": 3
+      }
+    },
+    "sources": {
+      "landing_source_safeharbor_coverage_1_obj122": {
+        "name": "landing_source_safeharbor_coverage_1_obj122",
+        "source_type": "File",
+        "file_name": "${safeharbor_Coverage (1)}",
+        "connection": {
+          "$ref": "#/connections/landing_safeharbor_coverage_1_file_connection_obj122"
+        },
+        "data_src_id": 204
+      },
+      "landing_source_safeharbor_explanationofbenefit_100_rows_obj118": {
+        "name": "landing_source_safeharbor_explanationofbenefit_100_rows_obj118",
+        "source_type": "File",
+        "file_name": "${safeharbor_ExplanationOfBenefit_100_rows}",
+        "connection": {
+          "$ref": "#/connections/landing_safeharbor_explanationofbenefit_100_rows_file_connection_obj118"
+        },
+        "data_src_id": 205
+      },
+      "landing_source_patient_obj115": {
+        "name": "landing_source_patient_obj115",
+        "source_type": "File",
+        "file_name": "${safeharbor_Patient (1)}",
+        "connection": {
+          "$ref": "#/connections/landing_patient_file_connection_obj115"
+        },
+        "data_src_id": 206
+      }
+    },
+    "targets": {
+      "bronze_target_safeharbor_coverage_1_obj122": {
+        "name": "bronze_target_safeharbor_coverage_1_obj122",
+        "target_type": "Iceberg",
+        "table_name": "safeharbor_Coverage (1)",
+        "connection": {
+          "$ref": "#/connections/bronze_safeharbor_coverage_1_db_connection_obj122"
+        },
+        "load_mode": "append",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "namespace": "default",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "data_src_id": 204
+      },
+      "bronze_target_safeharbor_explanationofbenefit_100_rows_obj118": {
+        "name": "bronze_target_safeharbor_explanationofbenefit_100_rows_obj118",
+        "target_type": "Iceberg",
+        "table_name": "safeharbor_ExplanationOfBenefit_100_rows",
+        "connection": {
+          "$ref": "#/connections/bronze_safeharbor_explanationofbenefit_100_rows_db_connection_obj118"
+        },
+        "load_mode": "append",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "namespace": "default",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "data_src_id": 205
+      },
+      "bronze_target_patient_obj115": {
+        "name": "bronze_target_patient_obj115",
+        "target_type": "Iceberg",
+        "table_name": "patient",
+        "connection": {
+          "$ref": "#/connections/bronze_patient_db_connection_obj115"
+        },
+        "load_mode": "append",
+        "catalog_name": "iceberg",
+        "catalog_type": "glue",
+        "namespace": "default",
+        "warehouse_path": "s3://bh-k3s-poc-staging-378084046352/glue-catalog",
+        "data_src_id": 206
+      }
+    },
+    "transformations": [
+      {
+        "name": "landing_read_safeharbor_coverage_1_obj122",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/landing_source_safeharbor_coverage_1_obj122"
+        },
+        "file_type": "RAWTEXT",
+        "rename_columns": {
+          "value": "raw_record"
+        },
+        "schema": [
+          {
+            "name": "raw_record",
+            "type": "string",
+            "nullable": true
+          }
+        ],
+        "read_options": {
+          "filename_regex": "^safeharbor_Coverage.*.ndjson$"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata_obj122",
+        "transformation": "Expression",
+        "dependent_on": [
+          "landing_read_safeharbor_coverage_1_obj122"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'ndjsonmultifiles'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "bronze_write_safeharbor_coverage_1_obj122",
+        "transformation": "Writer",
+        "dependent_on": [
+          "add_lineage_metadata_obj122"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_safeharbor_coverage_1_obj122"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      },
+      {
+        "name": "landing_read_safeharbor_explanationofbenefit_100_rows_obj118",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/landing_source_safeharbor_explanationofbenefit_100_rows_obj118"
+        },
+        "file_type": "RAWTEXT",
+        "rename_columns": {
+          "value": "raw_record"
+        },
+        "schema": [
+          {
+            "name": "raw_record",
+            "type": "string",
+            "nullable": true
+          }
+        ],
+        "read_options": {
+          "filename_regex": "^safeharbor_ExplanationOfBenefit.*.ndjson$"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata_obj118",
+        "transformation": "Expression",
+        "dependent_on": [
+          "landing_read_safeharbor_explanationofbenefit_100_rows_obj118"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'ndjsonmultifiles'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "bronze_write_safeharbor_explanationofbenefit_100_rows_obj118",
+        "transformation": "Writer",
+        "dependent_on": [
+          "add_lineage_metadata_obj118"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_safeharbor_explanationofbenefit_100_rows_obj118"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      },
+      {
+        "name": "landing_read_patient_obj115",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/landing_source_patient_obj115"
+        },
+        "file_type": "RAWTEXT",
+        "rename_columns": {
+          "value": "raw_record"
+        },
+        "schema": [
+          {
+            "name": "raw_record",
+            "type": "string",
+            "nullable": true
+          }
+        ],
+        "read_options": {
+          "filename_regex": "^safeharbor_Patient.*.ndjson$"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_lineage_metadata_obj115",
+        "transformation": "Expression",
+        "dependent_on": [
+          "landing_read_patient_obj115"
+        ],
+        "derived_fields": [
+          {
+            "name": "feed_name",
+            "expression": "'ndjsonmultifiles'"
+          },
+          {
+            "name": "ingest_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_year",
+            "expression": "year(current_date())"
+          },
+          {
+            "name": "ingest_month",
+            "expression": "month(current_date())"
+          },
+          {
+            "name": "ingest_day",
+            "expression": "day(current_date())"
+          },
+          {
+            "name": "created_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "updated_ts",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "batch_id",
+            "expression": "cast(${batch_id} as bigint)"
+          }
+        ]
+      },
+      {
+        "name": "bronze_write_patient_obj115",
+        "transformation": "Writer",
+        "dependent_on": [
+          "add_lineage_metadata_obj115"
+        ],
+        "target": {
+          "$ref": "#/targets/bronze_target_patient_obj115"
+        },
+        "write_options": {
+          "partitionBy": [
+            "ingest_year",
+            "ingest_month",
+            "ingest_day",
+            "batch_id"
+          ]
+        }
+      }
+    ],
+    "description": "Raw Text Ingestion Medallion for safeharbor_Coverage (1)_obj122",
+    "batch_control": {
+      "enabled": true,
+      "feed_name": "ndjsonmultifiles",
+      "business_date": "2026-12-23",
+      "delivery_id": "ndjsonmultifiles_2026-12-23",
+      "batch_id": 1,
+      "use_existing_batch_id": false,
+      "validate_existing_batch": true,
+      "require_input_acceptance": true,
+      "auto_accept_input_on_batch_init": true,
+      "input_registry_processed_on_stage": "bronze",
+      "seed_stage_rows": true,
+      "stages": [
+        "bronze"
+      ],
+      "storage": {
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        },
+        "namespace": {
+          "catalog": "main",
+          "schema": "control"
+        }
+      },
+      "stage_to_transformations": {
+        "bronze": [
+          "landing_read_safeharbor_coverage_1_obj122",
+          "add_lineage_metadata_obj122",
+          "bronze_write_safeharbor_coverage_1_obj122",
+          "landing_read_safeharbor_explanationofbenefit_100_rows_obj118",
+          "add_lineage_metadata_obj118",
+          "bronze_write_safeharbor_explanationofbenefit_100_rows_obj118",
+          "landing_read_patient_obj115",
+          "add_lineage_metadata_obj115",
+          "bronze_write_patient_obj115"
+        ]
+      },
+      "error_threshold_pct": 50.0,
+      "run_scope": "GROUP",
+      "atomic_commit_enabled": true,
+      "group_id": 77,
+      "expected_group_members": 3,
+      "group_run_id": "ndjsonmultifiles_20261223T072349Z"
+    }
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "design",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "spark_plain_warnings": null,
+  "dependency_warnings": null,
+  "pipeline_parameters": [
+    {
+      "created_at": "2026-12-23T07:19:16.492958Z",
+      "updated_at": "2026-12-23T07:19:16.492958Z",
+      "created_by": "bhargavi@bighammer.ai",
+      "updated_by": "bhargavi@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 25,
+      "pipeline_id": 94,
+      "parameter_name": "batch_id",
+      "parameter_value": "0",
+      "parameter_type": "USER",
+      "tenant_id": 1
+    },
+    {
+      "created_at": "2026-12-23T07:19:16.500565Z",
+      "updated_at": "2026-12-23T07:19:16.500565Z",
+      "created_by": "bhargavi@bighammer.ai",
+      "updated_by": "bhargavi@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 26,
+      "pipeline_id": 94,
+      "parameter_name": "safeharbor_Coverage (1)",
+      "parameter_value": "bhargavi/claims/MSSP/BCDA/safeharbor_Coverage (1).ndjson",
+      "parameter_type": "USER",
+      "tenant_id": 1
+    },
+    {
+      "created_at": "2026-12-23T07:19:16.522320Z",
+      "updated_at": "2026-12-23T07:19:16.522320Z",
+      "created_by": "bhargavi@bighammer.ai",
+      "updated_by": "bhargavi@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 27,
+      "pipeline_id": 94,
+      "parameter_name": "safeharbor_ExplanationOfBenefit_100_rows",
+      "parameter_value": "bhargavi/claims/MSSP/BCDA/safeharbor_ExplanationOfBenefit_100_rows.ndjson",
+      "parameter_type": "USER",
+      "tenant_id": 1
+    },
+    {
+      "created_at": "2026-12-23T07:19:16.586071Z",
+      "updated_at": "2026-12-23T07:19:16.586071Z",
+      "created_by": "bhargavi@bighammer.ai",
+      "updated_by": "bhargavi@bighammer.ai",
+      "is_deleted": false,
+      "deleted_by": null,
+      "pipeline_parameter_id": 28,
+      "pipeline_id": 94,
+      "parameter_name": "safeharbor_Patient (1)",
+      "parameter_value": "bhargavi/claims/MSSP/BCDA/safeharbor_Patient (1).ndjson",
+      "parameter_type": "USER",
+      "tenant_id": 1
+    }
+  ]
+}
