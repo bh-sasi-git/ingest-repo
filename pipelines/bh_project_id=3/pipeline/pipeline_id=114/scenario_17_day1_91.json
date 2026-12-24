@@ -81,7 +81,18 @@
         "when_matched": "update",
         "when_not_matched": "insert",
         "process_deletes": false,
-        "data_src_id": 238
+        "data_src_id": 238,
+        "merge_config": {
+          "merge_keys": ["order_line_id"],
+          "when_matched": "update",
+          "when_not_matched": "insert",
+          "source_preparation": {
+            "deduplication": {
+              "enabled": true,
+              "partition_by": ["order_line_id"],
+              "order_by": ["seq DESC"]
+            }
+          }
       }
     },
     "transformations": [
